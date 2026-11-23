@@ -12,6 +12,7 @@ export interface ProjectItem {
   summary: string;
   problemSolved: string;
   stack: string[];
+  topologyStages: [string, string, string, string];
   architecturePoints: string[];
   spanClass: string;
 }
@@ -26,6 +27,17 @@ export interface BenchmarkRow {
   isChampion?: boolean;
 }
 
+export interface ExperienceRole {
+  id: string;
+  organization: string;
+  shortLabel: string;
+  role: string;
+  period: string;
+  location: string;
+  highlights: string[];
+  tags: string[];
+}
+
 export interface CapabilityGroup {
   id: string;
   title: string;
@@ -36,11 +48,86 @@ export interface CapabilityGroup {
 
 export const OWNER_PROFILE = {
   handle: 'alberdjuniawan',
-  displayName: 'Alberd Juniawan',
+  displayName: 'Alberd Juniawan Pasunda',
+  shortName: 'Alberd Juniawan',
   email: 'alberdjuniawanpasunda@gmail.com',
+  phone: '+62 823 5234 9951',
+  university: 'Universitas Brawijaya — Informatics Engineering (GPA 3.93)',
+  locationNote: 'Malang, Indonesia · Informatics Engineering (GPA 3.93)',
   githubUrl: 'https://github.com/alberdjuniawan',
-  locationNote: 'Indonesia · Backend, MLOps & Full-Stack Systems',
+  linkedinUrl: 'https://www.linkedin.com/in/alberd-juniawan-pasunda-651058323',
+  leetcodeUrl: 'https://leetcode.com/u/alberdjuniawan/',
+  codeforcesUrl: 'https://codeforces.com/profile/alberdjuniawan',
+  hackerrankUrl: 'https://www.hackerrank.com/profile/alberdpasunda',
 };
+
+export const EXPERIENCES: ExperienceRole[] = [
+  {
+    id: 'aitf-komdigi',
+    organization: 'AITF (KOMDIGI × Universitas Brawijaya)',
+    shortLabel: 'AITF · LLM Research',
+    role: 'LLM Learning Content Expert (Sekolah Rakyat)',
+    period: 'Sep 2026 – Present',
+    location: 'Malang, East Java',
+    highlights: [
+      'Built data preparation pipelines for Continued Pre-Training (CPT) and Supervised Fine-Tuning (SFT) for educational LLMs.',
+      'Implemented dataset deduplication pipelines using Checksum and MinHash filtering.',
+      'Evaluated model quantization, inference trade-offs, and language understanding benchmarks across model sizes.',
+    ],
+    tags: ['CPT / SFT Pipelines', 'MinHash Dedup', 'LLM Quantization', 'Benchmarking'],
+  },
+  {
+    id: 'bcc-cloud-cp',
+    organization: 'Basic Computing Community (BCC), FILKOM UB',
+    shortLabel: 'BCC · Cloud & CP',
+    role: 'Vice Head of Cloud Infra Ops & CP Problem Setter',
+    period: 'Apr 2025 – Present',
+    location: 'Malang, East Java',
+    highlights: [
+      'Managed and maintained cloud infrastructure, deployment, virtualization, and monitoring for internal community services.',
+      'Designed competitive programming contest problems, test cases, and statement reviews as a CP Department Problem Setter.',
+      'Mentored interns across competitive programming fundamentals and algorithmic workflows.',
+    ],
+    tags: ['Cloud Infra Ops', 'Virtualization', 'Monitoring', 'Problem Setting'],
+  },
+  {
+    id: 'filkom-ta',
+    organization: 'FILKOM, Universitas Brawijaya',
+    shortLabel: 'FILKOM · Teaching Asst',
+    role: 'Teaching Assistant — Networks, DSA & Database Labs',
+    period: 'Feb 2026 – Present',
+    location: 'Malang, East Java',
+    highlights: [
+      'Computer Networks Lab: guided Mini-Internet routing with Open vSwitch VLANs, FRRouting, OSPF, iBGP/eBGP peering via IXP, RPKI validation, 6in4 tunneling, and Wireshark/tcpdump.',
+      'Data Structures & Algorithms Lab: mentored OOP/ADTs in Java, Linked Lists, Stacks/Queues, AVL Tree rotations, and Graph traversals.',
+      'Database Lab: taught relational modeling, SQL normalization, and query optimization across practicum sessions.',
+    ],
+    tags: ['OSPF / BGP / RPKI', 'Open vSwitch & FRR', 'Java DSA', 'SQL Optimization'],
+  },
+  {
+    id: 'hology-se-lab',
+    organization: 'HOLOGY 9 & Software Engineering Lab, UB',
+    shortLabel: 'HOLOGY 9 · SE Lab',
+    role: 'Technology Division (Backend & Infra) & SE Lab Assistant',
+    period: 'Apr 2026 – Present',
+    location: 'Malang, East Java',
+    highlights: [
+      'Developed and maintained the backend and deployment infrastructure for the HOLOGY 9 event platform.',
+      'Sustained production uptime and server reliability throughout live event traffic.',
+      'Collaborated with lecturers and assistants in the Software Engineering Laboratory on practicum and engineering activities.',
+    ],
+    tags: ['Backend Services', 'Deployment Infra', 'Reliability', 'Software Engineering'],
+  },
+];
+
+export const CERTIFICATIONS = [
+  'AITF — Operasionalisasi LLM',
+  'AITF — Rekayasa Aplikasi LLM Terapan',
+  'AITF — LLM dari Teori hingga Kode',
+  'AITF — Mastery in Deep Learning',
+  'AITF — Data Scientist Supervisor & Associate Data Scientist + Python',
+  'HOLOGY 9 — Technology Division Staff',
+];
 
 export const DENGUE_BENCHMARK: BenchmarkRow[] = [
   {
@@ -92,6 +179,7 @@ export const PROJECTS: ProjectItem[] = [
     problemSolved:
       'Ingests Kemenkes SKDR PDF bulletins via PyMuPDF and OCR fallback alongside Copernicus ERA5-Land hourly climate NetCDF data and BPS census counts into 21 lag/climate features.',
     stack: ['Python', 'FastAPI', 'MLflow', 'DVC', 'PyTorch', 'Nginx', 'Prometheus', 'Grafana'],
+    topologyStages: ['SKDR + ERA5', 'DVC Features', 'MLflow Gate', 'Nginx x3 LB'],
     architecturePoints: [
       'Chronological train/val/test split across 4,218 weekly provincial records with zero future leakage.',
       'Automated SLA promotion gate requiring R2 >= 0.80, MAE <= 25.0, RMSE <= 45.0, and WAPE <= 25.0%.',
@@ -113,6 +201,7 @@ export const PROJECTS: ProjectItem[] = [
     problemSolved:
       'Handles live ballot tallies and room share codes without polling bottlenecks while exporting traces, logs, and metrics across Grafana, Loki, Tempo, and Prometheus.',
     stack: ['Go 1.26', 'Gin', 'PostgreSQL 16', 'Redis 7', 'MinIO', 'WebSocket', 'OpenTelemetry', 'k6'],
+    topologyStages: ['Gin + WS', 'Redis ZSET', 'Postgres pgx', 'OTel Stack'],
     architecturePoints: [
       'PostgreSQL 16 persistence via pgx v5 with sqlc-generated queries and automatic startup migrations.',
       'Redis 7 sorted sets powering live room leaderboards alongside Gorilla WebSocket broadcast streams.',
@@ -131,15 +220,16 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Marketplace API & Vector Search',
     role: 'Backend API Architecture',
     summary:
-      'Headless Laravel 13 backend for personal shopper (Jastip) and preloved marketplaces with pgvector semantic search, WhatsApp OTP, and S3 media streaming.',
+      'Headless Laravel 13 backend for personal shopper (Jastip) & preloved marketplaces with pgvector semantic search, multi-factor auth (email/Google/WA OTP), and analytics.',
     problemSolved:
-      'Replaces brittle keyword matching with embedding-based pgvector search while offloading OTP dispatch and embedding generation to Redis-backed queue workers.',
+      'Replaces brittle keyword matching with Gemini embedding pgvector search while offloading OTP dispatch, item boosting, and auto-expiry jobs to Redis queues.',
     stack: ['Laravel 13', 'PHP 8.3', 'PostgreSQL pgvector', 'Redis 7', 'MinIO', 'Sanctum', 'Scramble'],
+    topologyStages: ['Sanctum + OTP', 'Laravel API', 'pgvector AI', 'MinIO + Queue'],
     architecturePoints: [
-      'Authentication layer combining JWT/Sanctum tokens, Google OAuth 2.0 via Socialite, and WhatsApp OTP verification.',
-      'Dedicated async queue workers generating item embeddings for contextual /api/v1/search queries.',
-      'Flysystem S3 streaming to MinIO plus read-only Docker volume endpoint for Android APK distribution.',
-      'OpenAPI specification auto-generated via Dedoc Scramble and deployed via GitHub Actions CI/CD.',
+      'Multi-factor authentication combining JWT/Sanctum tokens, Google OAuth 2.0, email verification, and WhatsApp OTP.',
+      'Dedicated async queue workers generating Gemini embeddings for contextual /api/v1/search queries.',
+      'Real-time view/click analytics, item boosting, tiered user system, and automated expiry closure.',
+      'Flysystem S3 streaming to MinIO plus Dedoc Scramble OpenAPI docs deployed via GitHub Actions.',
     ],
     spanClass: 'lg:col-span-5',
   },
@@ -152,10 +242,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Durable Retrieval Pipeline',
     role: 'AI Systems & Workflow Design',
     summary:
-      'Citation-grounded document Q&A pipeline routing ingestion and query steps through Inngest durable functions, Gemini embeddings, and Qdrant.',
+      'Citation-grounded document Q&A pipeline routing PDF/text ingestion and query steps through Inngest durable functions, Gemini embeddings, and Qdrant.',
     problemSolved:
-      'Gives PDF and text document queries traceable [n] page citations and retryable step observability instead of opaque one-off LLM calls.',
+      'Gives document queries traceable [n] per-page citations and retryable step observability instead of opaque one-off LLM calls.',
     stack: ['Python', 'FastAPI', 'Qdrant', 'Gemini Embeddings', 'Inngest', 'Streamlit', 'Pydantic'],
+    topologyStages: ['PDF Chunker', 'Inngest Step', 'Qdrant Store', 'Cited Answer'],
     architecturePoints: [
       'Sentence-level PDF and text chunker preserving source page numbers on every vector payload.',
       'Batched Gemini embedding generation stored in Qdrant with Pydantic-validated service contracts.',
@@ -173,14 +264,15 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Clean-Architecture WebSocket Service',
     role: 'Go Service Design',
     summary:
-      'Lightweight anonymous chat service built with Go 1.25, Fiber v3, WebSockets, and Redis repository storage following clean domain/usecase boundaries.',
+      'Real-time anonymous chat server in Go (Fiber v3 + Redis + WebSocket) broadcasting ephemeral messages (capped at 50, 24h TTL) with XSS sanitization and rate limiting.',
     problemSolved:
-      'Demonstrates strict input sanitization (HTML escaping on sender and payload) and ephemeral Redis-backed message history with low connection overhead.',
+      'Delivers zero-auth instant WebSocket broadcasts with strict clean-architecture domain boundaries, server-side HTML escaping, and Redis TTL storage.',
     stack: ['Go 1.25', 'Fiber v3', 'WebSocket', 'Redis 9', 'Validator v10', 'Docker'],
+    topologyStages: ['REST / WS', 'XSS Sanitize', 'Usecase', 'Redis TTL-24h'],
     architecturePoints: [
       'Layered internal structure separating domain entities, usecase validation, HTTP/WS handlers, and Redis repos.',
+      'Ephemeral message ring capped at 50 entries with 24-hour TTL and rate-limiting middleware.',
       'Server-side HTML escaping on all incoming sender names and chat payloads before persistence.',
-      'Fasthttp/Fiber WebSocket upgrade path paired with containerized Redis infrastructure.',
     ],
     spanClass: 'lg:col-span-6',
   },
@@ -190,17 +282,18 @@ export const PROJECTS: ProjectItem[] = [
     repoFolder: 'vitatrack',
     githubUrl: 'https://github.com/alberdjuniawan/vitatrack',
     category: 'web',
-    categoryLabel: 'Health Tracking Full-Stack App',
+    categoryLabel: 'AI Health & Wellness Tracker',
     role: 'Full-Stack Laravel & React Engineering',
     summary:
-      'Health logging and weekly assessment platform built on Laravel 13, Laravel AI, Reverb WebSockets, Sanctum APIs, and a Vite-bundled React frontend.',
+      'AI-powered personal health & wellness tracker logging mood, stress, sleep, activity, and hydration alongside weekly PHQ-9/GAD-7 screenings and early-warning insights.',
     problemSolved:
-      'Combines daily health logs, weekly assessment endpoints, and automated insight dashboards behind Sanctum-authenticated REST routes.',
-    stack: ['Laravel 13', 'Laravel AI', 'Laravel Reverb', 'React', 'Sanctum', 'Vite', 'PHPUnit'],
+      'Pairs daily wellness tracking and weekly clinical screening scores with Recharts dashboards, smart article recommendations, and Laravel AI insights.',
+    stack: ['Laravel 13', 'Laravel AI', 'Laravel Reverb', 'React', 'Recharts', 'Sanctum', 'Vite'],
+    topologyStages: ['React + Recharts', 'Sanctum API', 'PHQ-9 / GAD-7', 'Laravel AI'],
     architecturePoints: [
-      'SPA entry served from Laravel with Vite React refresh and Sanctum-guarded /api endpoints.',
-      'Dedicated HealthLogController, ProfileController, and InsightController for daily logs and weekly assessments.',
-      'Integrated Laravel Reverb and Laravel AI packages ready for real-time updates and insight generation.',
+      'SPA entry served from Laravel with Vite React refresh, Recharts dashboards, and Sanctum-guarded /api routes.',
+      'Daily mood/sleep/hydration logs plus weekly PHQ-9/GAD-7 mental health assessment scoring.',
+      'Automated early-warning insight triggers and smart health article recommendations via Laravel AI & Reverb.',
     ],
     spanClass: 'lg:col-span-6',
   },
@@ -209,34 +302,34 @@ export const PROJECTS: ProjectItem[] = [
 export const CAPABILITIES: CapabilityGroup[] = [
   {
     id: 'go-realtime',
-    title: 'Concurrent Services & Real-Time APIs',
+    title: 'Concurrent Services & Network Systems',
     description:
-      'Low-overhead backend services in Go using Gin and Fiber v3, WebSocket rooms, Redis sorted sets, and typed SQL generation.',
-    tools: ['Go 1.25 / 1.26', 'Gin & Fiber v3', 'Gorilla WebSocket', 'PostgreSQL + pgx/sqlc', 'Redis'],
-    appliedIn: 'VoteSystem, Anon Chat',
+      'Low-overhead Go backends with Gin and Fiber v3, WebSocket broadcasts, Redis sorted sets, plus hands-on L2/L3 routing (FRRouting, OSPF, BGP, RPKI, Open vSwitch).',
+    tools: ['Go 1.25 / 1.26', 'Gin & Fiber v3', 'Gorilla WebSocket', 'FRR / OSPF / BGP', 'Redis'],
+    appliedIn: 'VoteSystem, Anon Chat, FILKOM NetLab',
   },
   {
-    id: 'mlops-rag',
-    title: 'MLOps Pipelines & Grounded Retrieval',
+    id: 'mlops-llm',
+    title: 'MLOps Pipelines, LLMs & Grounded RAG',
     description:
-      'Chronological feature pipelines with DVC and MLflow quality gates alongside citation-preserving vector retrieval in Qdrant.',
-    tools: ['Python', 'FastAPI', 'MLflow & DVC', 'PyTorch', 'Qdrant', 'Inngest'],
-    appliedIn: 'Indonesia Dengue MLOps, RAG Notebook',
+      'CPT/SFT educational LLM pipelines with MinHash deduplication and quantization alongside DVC/MLflow quality gates and citation-preserving Qdrant retrieval.',
+    tools: ['Python', 'FastAPI', 'MLflow & DVC', 'PyTorch', 'Qdrant', 'Inngest', 'MinHash'],
+    appliedIn: 'AITF KOMDIGI, Dengue MLOps, RAG Notebook',
   },
   {
     id: 'fullstack-laravel',
     title: 'Marketplace & Product Platforms',
     description:
-      'Headless and SPA-backed Laravel 13 systems with Sanctum, OAuth 2.0, pgvector semantic search, queue workers, and MinIO object storage.',
-    tools: ['Laravel 13', 'PHP 8.3', 'pgvector', 'MinIO S3', 'React + Vite', 'OpenAPI'],
-    appliedIn: 'Titip.in API, VitaTrack',
+      'Headless and SPA-backed Laravel 13 applications with Sanctum, OAuth 2.0, WhatsApp OTP, pgvector semantic search, queue workers, and MinIO object storage.',
+    tools: ['Laravel 13', 'PHP 8.3', 'pgvector', 'MinIO S3', 'React + Next.js', 'Prisma'],
+    appliedIn: 'Titip.in API, VitaTrack, HOLOGY 9',
   },
   {
     id: 'observability',
-    title: 'Observability & Container Infrastructure',
+    title: 'Cloud Infrastructure & Observability',
     description:
-      'Metrics, structured logs, distributed traces, and load tests wired into Docker Compose and Nginx reverse proxies.',
-    tools: ['Prometheus', 'Grafana', 'Loki & Tempo', 'OpenTelemetry', 'Nginx', 'k6'],
-    appliedIn: 'VoteSystem, Indonesia Dengue MLOps',
+      'Containerized service operations, Nginx load balancing, and full telemetry across metrics, logs, and distributed traces with load testing via k6.',
+    tools: ['Prometheus', 'Grafana', 'Loki & Tempo', 'OpenTelemetry', 'Nginx', 'Docker', 'k6'],
+    appliedIn: 'BCC Cloud Infra, VoteSystem, Dengue MLOps',
   },
 ];

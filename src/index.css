@@ -7,15 +7,20 @@
 }
 
 :root {
-  --surface-page: #fafafa;
+  /* OVERRIDE: #4D7C0F -> #1D4ED8 [brand: user requested cobalt] */
+  --surface-page: #f8fafc;
   --surface-card: #ffffff;
-  --surface-subtle: #f4f4f5;
-  --border-hairline: #e4e4e7;
+  --surface-subtle: #f1f5f9;
+  --surface-cobalt-tint: #eff6ff;
+  --border-hairline: #e2e8f0;
+  --border-cobalt: #bfdbfe;
   --ink-primary: #09090b;
-  --ink-muted: #52525b;
-  --brand-primary: #4d7c0f;
-  --brand-primary-hover: #3f6212;
-  --brand-ink: #3f6212;
+  --ink-muted: #475569;
+  --cobalt-primary: #1d4ed8;
+  --cobalt-hover: #1e40af;
+  --cobalt-deep: #1e3a8a;
+  --ease-energetic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
 @layer base {
@@ -52,7 +57,103 @@
 }
 
 dialog::backdrop {
-  background-color: rgba(9, 9, 11, 0.56);
+  background-color: rgba(11, 17, 32, 0.58);
+}
+
+/* Custom Cobalt Craft Motion (gated to no-preference per MO10) */
+@media (prefers-reduced-motion: no-preference) {
+  /* OVERRIDE: canonical motion limit -> 400ms [craft tier §5] for hero line-mask choreography */
+  @keyframes heroLineMaskReveal {
+    from {
+      opacity: 0;
+      transform: translateY(105%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes panelSwapIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes dialogEnter {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Single permitted ambient signal trace along active topology path (paused on hover/focus) */
+  @keyframes cobaltPacketFlow {
+    from {
+      stroke-dashoffset: 32;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .hero-line-clip {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-line-reveal {
+    display: block;
+    animation: heroLineMaskReveal 380ms var(--ease-energetic) both;
+  }
+
+  .hero-line-reveal-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .hero-line-reveal-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .panel-swap-in {
+    animation: panelSwapIn 200ms var(--ease-out) both;
+  }
+
+  dialog[open] {
+    animation: dialogEnter 200ms var(--ease-energetic) both;
+  }
+
+  .cobalt-packet-trace {
+    stroke-dasharray: 6 10;
+    animation: cobaltPacketFlow 1.6s linear infinite;
+  }
+
+  .topology-card:hover .cobalt-packet-trace,
+  .topology-card:focus-within .cobalt-packet-trace {
+    animation-play-state: paused;
+  }
+
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 240ms var(--ease-energetic),
+      transform 240ms var(--ease-energetic);
+  }
+
+  .section-reveal[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,5 +164,10 @@ dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .section-reveal {
+    opacity: 1;
+    transform: none;
   }
 }

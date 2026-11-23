@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ExperienceSection } from './components/ExperienceSection';
 import { FeaturedCaseStudy } from './components/FeaturedCaseStudy';
 import { ProjectsSection } from './components/ProjectsSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
@@ -16,6 +17,7 @@ export function App() {
       <Navbar />
       <main className="flex-1">
         <HeroSection onInspectProject={setSelectedProject} />
+        <ExperienceSection />
         <FeaturedCaseStudy onInspectProject={setSelectedProject} />
         <ProjectsSection onInspectProject={setSelectedProject} />
         <CapabilitiesSection />
