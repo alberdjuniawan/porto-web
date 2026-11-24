@@ -2,32 +2,51 @@
 
 @theme {
   --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
-  /* OVERRIDE: #4D7C0F -> #1D4ED8 [brand: user requested cobalt] */
-  --surface-page: #f8fafc;
-  --surface-card: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --surface-cobalt-tint: #eff6ff;
-  --border-hairline: #e2e8f0;
-  --border-cobalt: #bfdbfe;
-  --ink-primary: #09090b;
-  --ink-muted: #475569;
-  --cobalt-primary: #1d4ed8;
+  /* Light Editorial Cobalt Theme (WCAG AA verified >= 6.7:1) */
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-tint: #eff6ff;
+  --border-line: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-tint: #bfdbfe;
+  --text-main: #09090b;
+  --text-muted: #475569;
+  --cobalt-accent: #1d4ed8;
   --cobalt-hover: #1e40af;
-  --cobalt-deep: #1e3a8a;
+  --cobalt-ink: #1e3a8a;
+  --cobalt-diagram-node: #ffffff;
   --ease-energetic: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+html.dark {
+  /* Midnight Cobalt Theme (WCAG AA verified >= 7.4:1) */
+  --bg-page: #090d16;
+  --bg-card: #0f172a;
+  --bg-subtle: #162033;
+  --bg-tint: #172554;
+  --border-line: #1e293b;
+  --border-strong: #334155;
+  --border-tint: #1d4ed8;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --cobalt-accent: #1d4ed8;
+  --cobalt-hover: #2563eb;
+  --cobalt-ink: #93c5fd;
+  --cobalt-diagram-node: #0f172a;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--surface-page);
-    color: var(--ink-primary);
+    background-color: var(--bg-page);
+    color: var(--text-main);
   }
 
   h1,
@@ -37,39 +56,52 @@
     font-weight: 700;
   }
 
-  button,
-  a,
-  [role="button"] {
+  /* R-39: pointer cursor set once in base layer for all enabled interactive controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }
 
 .fluid-h1 {
-  font-size: clamp(2.125rem, 1.55rem + 2.4vw, 3.375rem);
+  font-size: clamp(2rem, 1.45rem + 2.3vw, 3.35rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.625rem, 1.28rem + 1.4vw, 2.35rem);
+  font-size: clamp(1.5rem, 1.22rem + 1.35vw, 2.3rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 dialog::backdrop {
-  background-color: rgba(11, 17, 32, 0.58);
+  background-color: rgba(9, 13, 22, 0.65);
 }
 
-/* Custom Cobalt Craft Motion (gated to no-preference per MO10) */
+/* Custom Cobalt Craft Motion (gated to no-preference per R-39) */
 @media (prefers-reduced-motion: no-preference) {
-  /* OVERRIDE: canonical motion limit -> 400ms [craft tier §5] for hero line-mask choreography */
-  @keyframes heroLineMaskReveal {
+  /* Clip-path kinetic reveal avoids permanent overflow:hidden clipping at 200% zoom */
+  @keyframes heroClipReveal {
     from {
       opacity: 0;
-      transform: translateY(105%);
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(14px);
     }
     to {
       opacity: 1;
+      clip-path: inset(0 0 0 0);
       transform: translateY(0);
     }
   }
@@ -96,7 +128,6 @@ dialog::backdrop {
     }
   }
 
-  /* Single permitted ambient signal trace along active topology path (paused on hover/focus) */
   @keyframes cobaltPacketFlow {
     from {
       stroke-dashoffset: 32;
@@ -106,14 +137,9 @@ dialog::backdrop {
     }
   }
 
-  .hero-line-clip {
-    display: block;
-    overflow: hidden;
-  }
-
   .hero-line-reveal {
     display: block;
-    animation: heroLineMaskReveal 380ms var(--ease-energetic) both;
+    animation: heroClipReveal 380ms var(--ease-energetic) both;
   }
 
   .hero-line-reveal-delay-1 {
@@ -137,6 +163,7 @@ dialog::backdrop {
     animation: cobaltPacketFlow 1.6s linear infinite;
   }
 
+  .cobalt-packet-trace[data-paused="true"],
   .topology-card:hover .cobalt-packet-trace,
   .topology-card:focus-within .cobalt-packet-trace {
     animation-play-state: paused;

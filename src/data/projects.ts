@@ -19,11 +19,11 @@ export interface ProjectItem {
 
 export interface BenchmarkRow {
   runName: string;
-  valMae: string;
-  valRmse: string;
-  valR2: string;
-  testMae: string;
-  testR2: string;
+  valMae: number;
+  valRmse: number;
+  valR2: number;
+  testMae: number;
+  testR2: number;
   isChampion?: boolean;
 }
 
@@ -52,7 +52,7 @@ export const OWNER_PROFILE = {
   shortName: 'Alberd Juniawan',
   email: 'alberdjuniawanpasunda@gmail.com',
   phone: '+62 823 5234 9951',
-  university: 'Universitas Brawijaya — Informatics Engineering (GPA 3.93)',
+  university: 'Universitas Brawijaya: Informatics Engineering (GPA 3.93)',
   locationNote: 'Malang, Indonesia · Informatics Engineering (GPA 3.93)',
   githubUrl: 'https://github.com/alberdjuniawan',
   linkedinUrl: 'https://www.linkedin.com/in/alberd-juniawan-pasunda-651058323',
@@ -64,10 +64,10 @@ export const OWNER_PROFILE = {
 export const EXPERIENCES: ExperienceRole[] = [
   {
     id: 'aitf-komdigi',
-    organization: 'AITF (KOMDIGI × Universitas Brawijaya)',
+    organization: 'AITF (KOMDIGI x Universitas Brawijaya)',
     shortLabel: 'AITF · LLM Research',
     role: 'LLM Learning Content Expert (Sekolah Rakyat)',
-    period: 'Sep 2026 – Present',
+    period: 'Sep 2026 to Present',
     location: 'Malang, East Java',
     highlights: [
       'Built data preparation pipelines for Continued Pre-Training (CPT) and Supervised Fine-Tuning (SFT) for educational LLMs.',
@@ -81,10 +81,10 @@ export const EXPERIENCES: ExperienceRole[] = [
     organization: 'Basic Computing Community (BCC), FILKOM UB',
     shortLabel: 'BCC · Cloud & CP',
     role: 'Vice Head of Cloud Infra Ops & CP Problem Setter',
-    period: 'Apr 2025 – Present',
+    period: 'Apr 2025 to Present',
     location: 'Malang, East Java',
     highlights: [
-      'Managed and maintained cloud infrastructure, deployment, virtualization, and monitoring for internal community services.',
+      'Managed cloud infrastructure, service deployment, virtualization, and operational monitoring for internal community services.',
       'Designed competitive programming contest problems, test cases, and statement reviews as a CP Department Problem Setter.',
       'Mentored interns across competitive programming fundamentals and algorithmic workflows.',
     ],
@@ -94,8 +94,8 @@ export const EXPERIENCES: ExperienceRole[] = [
     id: 'filkom-ta',
     organization: 'FILKOM, Universitas Brawijaya',
     shortLabel: 'FILKOM · Teaching Asst',
-    role: 'Teaching Assistant — Networks, DSA & Database Labs',
-    period: 'Feb 2026 – Present',
+    role: 'Teaching Assistant: Networks, DSA & Database Labs',
+    period: 'Feb 2026 to Present',
     location: 'Malang, East Java',
     highlights: [
       'Computer Networks Lab: guided Mini-Internet routing with Open vSwitch VLANs, FRRouting, OSPF, iBGP/eBGP peering via IXP, RPKI validation, 6in4 tunneling, and Wireshark/tcpdump.',
@@ -109,7 +109,7 @@ export const EXPERIENCES: ExperienceRole[] = [
     organization: 'HOLOGY 9 & Software Engineering Lab, UB',
     shortLabel: 'HOLOGY 9 · SE Lab',
     role: 'Technology Division (Backend & Infra) & SE Lab Assistant',
-    period: 'Apr 2026 – Present',
+    period: 'Apr 2026 to Present',
     location: 'Malang, East Java',
     highlights: [
       'Developed and maintained the backend and deployment infrastructure for the HOLOGY 9 event platform.',
@@ -121,47 +121,47 @@ export const EXPERIENCES: ExperienceRole[] = [
 ];
 
 export const CERTIFICATIONS = [
-  'AITF — Operasionalisasi LLM',
-  'AITF — Rekayasa Aplikasi LLM Terapan',
-  'AITF — LLM dari Teori hingga Kode',
-  'AITF — Mastery in Deep Learning',
-  'AITF — Data Scientist Supervisor & Associate Data Scientist + Python',
-  'HOLOGY 9 — Technology Division Staff',
+  'AITF: Operasionalisasi LLM',
+  'AITF: Rekayasa Aplikasi LLM Terapan',
+  'AITF: LLM dari Teori hingga Kode',
+  'AITF: Mastery in Deep Learning',
+  'AITF: Data Scientist Supervisor & Associate Data Scientist + Python',
+  'HOLOGY 9: Technology Division Staff',
 ];
 
 export const DENGUE_BENCHMARK: BenchmarkRow[] = [
   {
     runName: 'run_01_baseline_lag1',
-    valMae: '16.94',
-    valRmse: '37.14',
-    valR2: '0.9622',
-    testMae: '13.80',
-    testR2: '0.9544',
+    valMae: 16.94,
+    valRmse: 37.14,
+    valR2: 0.9622,
+    testMae: 13.80,
+    testR2: 0.9544,
   },
   {
     runName: 'run_02_ridge_alpha_0_1',
-    valMae: '18.44',
-    valRmse: '35.12',
-    valR2: '0.9662',
-    testMae: '15.50',
-    testR2: '0.9636',
+    valMae: 18.44,
+    valRmse: 35.12,
+    valR2: 0.9662,
+    testMae: 15.50,
+    testR2: 0.9636,
   },
   {
     runName: 'run_05_gradient_ensemble',
-    valMae: '16.26',
-    valRmse: '32.88',
-    valR2: '0.9704',
-    testMae: '13.67',
-    testR2: '0.9658',
+    valMae: 16.26,
+    valRmse: 32.88,
+    valR2: 0.9704,
+    testMae: 13.67,
+    testR2: 0.9658,
     isChampion: true,
   },
   {
     runName: 'run_06_pytorch_temporal_mlp',
-    valMae: '19.15',
-    valRmse: '36.20',
-    valR2: '0.9641',
-    testMae: '15.72',
-    testR2: '0.9603',
+    valMae: 19.15,
+    valRmse: 36.20,
+    valR2: 0.9641,
+    testMae: 15.72,
+    testR2: 0.9603,
   },
 ];
 
@@ -220,7 +220,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Marketplace API & Vector Search',
     role: 'Backend API Architecture',
     summary:
-      'Headless Laravel 13 backend for personal shopper (Jastip) & preloved marketplaces with pgvector semantic search, multi-factor auth (email/Google/WA OTP), and analytics.',
+      'Headless Laravel 13 backend for personal shopper (Jastip) and preloved marketplaces with pgvector semantic search, multi-factor auth (email/Google/WA OTP), and analytics.',
     problemSolved:
       'Replaces brittle keyword matching with Gemini embedding pgvector search while offloading OTP dispatch, item boosting, and auto-expiry jobs to Redis queues.',
     stack: ['Laravel 13', 'PHP 8.3', 'PostgreSQL pgvector', 'Redis 7', 'MinIO', 'Sanctum', 'Scramble'],
@@ -282,18 +282,18 @@ export const PROJECTS: ProjectItem[] = [
     repoFolder: 'vitatrack',
     githubUrl: 'https://github.com/alberdjuniawan/vitatrack',
     category: 'web',
-    categoryLabel: 'AI Health & Wellness Tracker',
+    categoryLabel: 'Health & Wellness Tracker',
     role: 'Full-Stack Laravel & React Engineering',
     summary:
-      'AI-powered personal health & wellness tracker logging mood, stress, sleep, activity, and hydration alongside weekly PHQ-9/GAD-7 screenings and early-warning insights.',
+      'Personal health and wellness tracker logging daily mood, stress, sleep, activity, and hydration alongside weekly PHQ-9/GAD-7 screenings and early-warning insights.',
     problemSolved:
       'Pairs daily wellness tracking and weekly clinical screening scores with Recharts dashboards, smart article recommendations, and Laravel AI insights.',
     stack: ['Laravel 13', 'Laravel AI', 'Laravel Reverb', 'React', 'Recharts', 'Sanctum', 'Vite'],
     topologyStages: ['React + Recharts', 'Sanctum API', 'PHQ-9 / GAD-7', 'Laravel AI'],
     architecturePoints: [
       'SPA entry served from Laravel with Vite React refresh, Recharts dashboards, and Sanctum-guarded /api routes.',
-      'Daily mood/sleep/hydration logs plus weekly PHQ-9/GAD-7 mental health assessment scoring.',
-      'Automated early-warning insight triggers and smart health article recommendations via Laravel AI & Reverb.',
+      'Daily mood, sleep, activity, and hydration logs plus weekly PHQ-9/GAD-7 mental health assessment scoring.',
+      'Automated early-warning insight triggers and health article recommendations via Laravel AI and Reverb.',
     ],
     spanClass: 'lg:col-span-6',
   },
