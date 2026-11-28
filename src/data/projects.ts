@@ -2,184 +2,237 @@ export type ProjectCategory = 'systems' | 'ai' | 'web';
 
 export interface ProjectItem {
   id: string;
+  index: string;
   name: string;
+  year: string;
   repoFolder: string;
   githubUrl: string;
   liveUrl?: string;
+  image: string;
+  imageAlt: string;
   category: ProjectCategory;
   categoryLabel: string;
   role: string;
   summary: string;
   problemSolved: string;
   stack: string[];
-  topologyStages: [string, string, string, string];
   architecturePoints: string[];
   spanClass: string;
-}
-
-export interface BenchmarkRow {
-  runName: string;
-  valMae: number;
-  valRmse: number;
-  valR2: number;
-  testMae: number;
-  testR2: number;
-  isChampion?: boolean;
 }
 
 export interface ExperienceRole {
   id: string;
   organization: string;
-  shortLabel: string;
   role: string;
   period: string;
   location: string;
+  summary: string;
   highlights: string[];
-  tags: string[];
 }
 
-export interface CapabilityGroup {
+export interface ToolkitColumn {
   id: string;
-  title: string;
-  description: string;
-  tools: string[];
-  appliedIn: string;
+  heading: string;
+  items: string[];
 }
 
-export const OWNER_PROFILE = {
+export interface ProfileData {
+  handle: string;
+  displayName: string;
+  shortName: string;
+  headlineIntro: string;
+  aboutHook: string;
+  aboutBio: string;
+  aboutOpenLoop: string;
+  email: string;
+  university: string;
+  location: string;
+  githubUrl: string;
+  linkedinUrl: string;
+  leetcodeUrl: string;
+  codeforcesUrl: string;
+  hackerrankUrl: string;
+}
+
+export const INITIAL_PROFILE: ProfileData = {
   handle: 'alberdjuniawan',
   displayName: 'Alberd Juniawan Pasunda',
   shortName: 'Alberd Juniawan',
+  headlineIntro:
+    'Informatics Engineering Student @ Universitas Brawijaya | Backend Development | AI & LLM | Cloud Infrastructure',
+  aboutHook:
+    'Informatics Engineering Student @ Universitas Brawijaya | Backend Development | AI & LLM | Cloud Infrastructure',
+  aboutBio:
+    "I'm an Informatics Engineering undergraduate student at Universitas Brawijaya with interests in backend development, artificial intelligence, and cloud infrastructure. I have experience developing software across different areas, particularly backend systems and AI-powered applications, with exposure to database management, API development, and the integration of technologies such as Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG).",
+  aboutOpenLoop:
+    "Through academic activities, hands-on projects, and organizational experiences, I continue to develop my technical, problem-solving, and collaboration skills. I'm eager to explore new technologies and contribute to building reliable and impactful software solutions.",
   email: 'alberdjuniawanpasunda@gmail.com',
-  phone: '+62 823 5234 9951',
-  university: 'Universitas Brawijaya: Informatics Engineering (GPA 3.93)',
-  locationNote: 'Malang, Indonesia · Informatics Engineering (GPA 3.93)',
+  university: 'Universitas Brawijaya · Bachelor\u2019s Degree, Informatics Engineering (Aug 2024 - Jun 2028 · GPA 3.93)',
+  location: 'Indonesia · Open to Relocation & Remote',
   githubUrl: 'https://github.com/alberdjuniawan',
-  linkedinUrl: 'https://www.linkedin.com/in/alberd-juniawan-pasunda-651058323',
+  linkedinUrl: 'https://www.linkedin.com/in/alberd-juniawan-pasunda/',
   leetcodeUrl: 'https://leetcode.com/u/alberdjuniawan/',
   codeforcesUrl: 'https://codeforces.com/profile/alberdjuniawan',
   hackerrankUrl: 'https://www.hackerrank.com/profile/alberdpasunda',
 };
 
-export const EXPERIENCES: ExperienceRole[] = [
+export const INITIAL_EXPERIENCES: ExperienceRole[] = [
   {
-    id: 'aitf-komdigi',
-    organization: 'AITF (KOMDIGI x Universitas Brawijaya)',
-    shortLabel: 'AITF · LLM Research',
-    role: 'LLM Learning Content Expert (Sekolah Rakyat)',
-    period: 'Sep 2026 to Present',
-    location: 'Malang, East Java',
+    id: 'filkom-cn-ta',
+    organization: 'Faculty of Computer Science (FILKOM) University of Brawijaya',
+    role: 'Computer Networks Teaching Assistant',
+    period: 'August 2026 - Present',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
     highlights: [
-      'Built data preparation pipelines for Continued Pre-Training (CPT) and Supervised Fine-Tuning (SFT) for educational LLMs.',
-      'Implemented dataset deduplication pipelines using Checksum and MinHash filtering.',
-      'Evaluated model quantization, inference trade-offs, and language understanding benchmarks across model sizes.',
+      'Assisted instructors in conducting hands-on Computer Networks laboratory sessions using the Mini-Internet virtualized routing platform.',
+      'Guided students in Layer 2 and Layer 3 network configurations using Open vSwitch (VLANs, access/trunk ports) and FRRouting (FRR).',
+      'Mentored students in dynamic routing and inter-domain routing protocols, including OSPF, iBGP, eBGP, route-maps, and BGP communities.',
+      'Supervised practical exercises involving IPv6 transition (6in4 tunneling), RPKI validation, Python socket programming, and packet analysis using tcpdump and Wireshark.',
     ],
-    tags: ['CPT / SFT Pipelines', 'MinHash Dedup', 'LLM Quantization', 'Benchmarking'],
   },
   {
-    id: 'bcc-cloud-cp',
-    organization: 'Basic Computing Community (BCC), FILKOM UB',
-    shortLabel: 'BCC · Cloud & CP',
-    role: 'Vice Head of Cloud Infra Ops & CP Problem Setter',
-    period: 'Apr 2025 to Present',
-    location: 'Malang, East Java',
+    id: 'filkom-dsa-ta',
+    organization: 'Faculty of Computer Science (FILKOM) University of Brawijaya',
+    role: 'Data Structures and Algorithms Teaching Assistant',
+    period: 'August 2026 - Present',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
     highlights: [
-      'Managed cloud infrastructure, service deployment, virtualization, and operational monitoring for internal community services.',
-      'Designed competitive programming contest problems, test cases, and statement reviews as a CP Department Problem Setter.',
-      'Mentored interns across competitive programming fundamentals and algorithmic workflows.',
+      'Assisted instructors in conducting laboratory sessions on Object-Oriented Programming (OOP) and Abstract Data Types (ADT) in Java.',
+      'Guided students in implementing linear data structures, including Arrays, Single Linked Lists, Double Linked Lists, Circular Linked Lists, Stacks, and Queues.',
+      'Mentored students on non-linear data structures and algorithms, covering Binary Tree traversals, AVL Tree rotations, Graph representations, and sorting techniques.',
+      'Evaluated coding assignments and practicum assessments, providing feedback on algorithmic logic, time complexity, and code quality.',
     ],
-    tags: ['Cloud Infra Ops', 'Virtualization', 'Monitoring', 'Problem Setting'],
   },
   {
-    id: 'filkom-ta',
-    organization: 'FILKOM, Universitas Brawijaya',
-    shortLabel: 'FILKOM · Teaching Asst',
-    role: 'Teaching Assistant: Networks, DSA & Database Labs',
-    period: 'Feb 2026 to Present',
-    location: 'Malang, East Java',
+    id: 'filkom-db-ta',
+    organization: 'Faculty of Computer Science (FILKOM) University of Brawijaya',
+    role: 'Database Laboratory Teaching Assistant',
+    period: 'February 2026 - July 2026',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
     highlights: [
-      'Computer Networks Lab: guided Mini-Internet routing with Open vSwitch VLANs, FRRouting, OSPF, iBGP/eBGP peering via IXP, RPKI validation, 6in4 tunneling, and Wireshark/tcpdump.',
-      'Data Structures & Algorithms Lab: mentored OOP/ADTs in Java, Linked Lists, Stacks/Queues, AVL Tree rotations, and Graph traversals.',
-      'Database Lab: taught relational modeling, SQL normalization, and query optimization across practicum sessions.',
+      'Assisted instructors in conducting Database Laboratory sessions for undergraduate students.',
+      'Guided students in understanding relational database concepts, SQL, database design, normalization, and query optimization.',
+      'Evaluated laboratory assignments, provided constructive feedback, and supported students during practical sessions.',
+      'Assisted in preparing laboratory materials and ensuring the smooth execution of practical classes.',
     ],
-    tags: ['OSPF / BGP / RPKI', 'Open vSwitch & FRR', 'Java DSA', 'SQL Optimization'],
   },
   {
-    id: 'hology-se-lab',
-    organization: 'HOLOGY 9 & Software Engineering Lab, UB',
-    shortLabel: 'HOLOGY 9 · SE Lab',
-    role: 'Technology Division (Backend & Infra) & SE Lab Assistant',
-    period: 'Apr 2026 to Present',
-    location: 'Malang, East Java',
+    id: 'komdigi-ai-researcher',
+    organization: 'Ministry of Communications and Digital Affairs Republic of Indonesia',
+    role: 'AI Researcher & Engineer',
+    period: 'August 2026 - Present',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
     highlights: [
-      'Developed and maintained the backend and deployment infrastructure for the HOLOGY 9 event platform.',
-      'Sustained production uptime and server reliability throughout live event traffic.',
-      'Collaborated with lecturers and assistants in the Software Engineering Laboratory on practicum and engineering activities.',
+      'Evaluated and benchmarked Large Language Models (LLMs) using knowledge benchmarks and controlled generation to assess model capabilities, output quality, and grade-level suitability.',
+      'Conducted educational dataset discovery, collection, and preprocessing for elementary and junior high school (SD/SMP) learning materials, including PDF extraction, OCR, web crawling, and content curation.',
+      'Developed end-to-end data preparation pipelines for Continued Pre-Training (CPT), covering document processing, quality control, curriculum filtering, deduplication, labeling, dataset splitting, and export.',
+      'Designed and implemented training data pipelines for domain adaptation and instruction tuning using CPT and Supervised Fine-Tuning (SFT).',
+      'Evaluated model inference optimization techniques, including quantization, latency, throughput, and quality-cost trade-offs.',
     ],
-    tags: ['Backend Services', 'Deployment Infra', 'Reliability', 'Software Engineering'],
+  },
+  {
+    id: 'bcc-vice-head-cloud',
+    organization: 'BCC Fakultas Ilmu Komputer Universitas Brawijaya',
+    role: 'Vice Head of Cloud Infrastructure Operations Division',
+    period: 'December 2025 - Present',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
+    highlights: [
+      'Manage and maintain cloud infrastructure supporting internal services and organizational activities.',
+      'Coordinate infrastructure deployment, monitoring, and operational maintenance to support service availability.',
+      'Collaborate with division members on infrastructure automation, virtualization, and cloud-based solutions while supporting technical planning and team coordination.',
+    ],
+  },
+  {
+    id: 'bcc-cp-member',
+    organization: 'BCC Fakultas Ilmu Komputer Universitas Brawijaya',
+    role: 'Member of Competitive Programming Department',
+    period: 'April 2025 - Present',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
+    highlights: [
+      'Collaborate with department members to organize competitive programming learning activities and internal events.',
+      'Serve as a Problem Setter by designing programming contest problems, preparing test cases, and reviewing problem statements.',
+    ],
+  },
+  {
+    id: 'bcc-cp-mentor-intern',
+    organization: 'BCC Fakultas Ilmu Komputer Universitas Brawijaya',
+    role: 'Mentor Intern of Competitive Programming Department',
+    period: 'March 2026 - April 2026',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
+    highlights: [
+      'Mentored interns throughout the Competitive Programming Department internship program.',
+      'Guided interns in understanding department workflows and competitive programming fundamentals.',
+      'Provided technical feedback and support during learning sessions and departmental activities.',
+    ],
+  },
+  {
+    id: 'bcc-cp-intern',
+    organization: 'BCC Fakultas Ilmu Komputer Universitas Brawijaya',
+    role: 'Intern of Competitive Programming Department',
+    period: 'March 2025 - April 2025',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
+    highlights: [
+      'Completed the Competitive Programming Department internship program.',
+      'Studied algorithms, data structures, and problem-solving techniques through intensive training sessions.',
+      'Collaborated with fellow interns and department members on technical and organizational activities.',
+    ],
+  },
+  {
+    id: 'hology-ub',
+    organization: 'HOLOGY UB',
+    role: 'Technology Staff',
+    period: 'May 2026 - December 2026',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
+    highlights: [
+      'Contributed to the development of the official event website for HOLOGY 9.0, a national technology festival organized by the Faculty of Computer Science, Universitas Brawijaya, with 1,100+ participants across 400+ teams.',
+      'Developed and maintained backend services using Go and Gin framework.',
+      'Implemented backend functionalities to support event operations and participant interactions.',
+      'Managed application deployment and server infrastructure to maintain website availability and reliability throughout the event.',
+    ],
+  },
+  {
+    id: 'pmk-daniel',
+    organization: 'PMK Daniel - FILKOM UB',
+    role: 'Design, Documentation, and Multimedia Staff',
+    period: 'December 2024 - December 2026',
+    location: 'Malang, East Java, Indonesia',
+    summary: '',
+    highlights: [
+      'Designed visual content for organizational publications and social media.',
+      'Created live reporting content to document and share organizational activities.',
+      'Captured organizational events through photography and videography.',
+      'Produced visual materials to support organizational communications and activities.',
+    ],
   },
 ];
 
-export const CERTIFICATIONS = [
-  'AITF: Operasionalisasi LLM',
-  'AITF: Rekayasa Aplikasi LLM Terapan',
-  'AITF: LLM dari Teori hingga Kode',
-  'AITF: Mastery in Deep Learning',
-  'AITF: Data Scientist Supervisor & Associate Data Scientist + Python',
-  'HOLOGY 9: Technology Division Staff',
-];
-
-export const DENGUE_BENCHMARK: BenchmarkRow[] = [
-  {
-    runName: 'run_01_baseline_lag1',
-    valMae: 16.94,
-    valRmse: 37.14,
-    valR2: 0.9622,
-    testMae: 13.80,
-    testR2: 0.9544,
-  },
-  {
-    runName: 'run_02_ridge_alpha_0_1',
-    valMae: 18.44,
-    valRmse: 35.12,
-    valR2: 0.9662,
-    testMae: 15.50,
-    testR2: 0.9636,
-  },
-  {
-    runName: 'run_05_gradient_ensemble',
-    valMae: 16.26,
-    valRmse: 32.88,
-    valR2: 0.9704,
-    testMae: 13.67,
-    testR2: 0.9658,
-    isChampion: true,
-  },
-  {
-    runName: 'run_06_pytorch_temporal_mlp',
-    valMae: 19.15,
-    valRmse: 36.20,
-    valR2: 0.9641,
-    testMae: 15.72,
-    testR2: 0.9603,
-  },
-];
-
-export const PROJECTS: ProjectItem[] = [
+export const INITIAL_PROJECTS: ProjectItem[] = [
   {
     id: 'indonesia-dengue-mlops',
+    index: '01',
     name: 'Indonesia Dengue MLOps',
+    year: '2026',
     repoFolder: 'indonesia-dengue-mlops',
     githubUrl: 'https://github.com/alberdjuniawan/indonesia-dengue-mlops',
+    image: '/images/projects/indonesia-dengue-mlops.png',
+    imageAlt: 'Indonesia Dengue Forecast console UI displaying JAWA BARAT weekly case prediction, SKDR and ERA5 groundtruth context, and response JSON',
     category: 'ai',
-    categoryLabel: 'MLOps & Data Pipeline',
+    categoryLabel: 'MLOps & Forecasting',
     role: 'End-to-End ML & Serving Architecture',
     summary:
-      'Weekly dengue outbreak forecasting platform covering all 38 Indonesian provinces with DVC versioning, MLflow registry promotion, and Nginx-balanced serving.',
+      'Weekly dengue outbreak forecasting across 38 Indonesian provinces with DVC versioning, MLflow SLA gates, and load-balanced FastAPI + PyFunc serving.',
     problemSolved:
-      'Ingests Kemenkes SKDR PDF bulletins via PyMuPDF and OCR fallback alongside Copernicus ERA5-Land hourly climate NetCDF data and BPS census counts into 21 lag/climate features.',
+      'Combines Kemenkes SKDR PDF surveillance bulletins, Copernicus ERA5-Land climate NetCDF data, and BPS census counts into 21 lag/climate features (Champion Test R2: 0.9658, Holdout MAE: 13.67).',
     stack: ['Python', 'FastAPI', 'MLflow', 'DVC', 'PyTorch', 'Nginx', 'Prometheus', 'Grafana'],
-    topologyStages: ['SKDR + ERA5', 'DVC Features', 'MLflow Gate', 'Nginx x3 LB'],
     architecturePoints: [
       'Chronological train/val/test split across 4,218 weekly provincial records with zero future leakage.',
       'Automated SLA promotion gate requiring R2 >= 0.80, MAE <= 25.0, RMSE <= 45.0, and WAPE <= 25.0%.',
@@ -190,18 +243,21 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'votesystem',
+    index: '02',
     name: 'VoteSystem',
+    year: '2026',
     repoFolder: 'votesystem',
     githubUrl: 'https://github.com/alberdjuniawan/votesystem',
+    image: '/images/projects/votesystem.png',
+    imageAlt: 'VoteSystem live Grafana observability dashboard showing HTTP RPS, p95 latency, goroutines, and logs',
     category: 'systems',
     categoryLabel: 'Distributed Go Backend',
     role: 'Backend & Observability Engineering',
     summary:
-      'Real-time single and multiple-choice voting platform in Go 1.26 with WebSocket room broadcasts, Redis sorted-set leaderboards, and full OTel tracing.',
+      'Real-time voting platform in Go 1.26 with WebSocket room broadcasts, Redis sorted-set leaderboards, and end-to-end OpenTelemetry tracing.',
     problemSolved:
-      'Handles live ballot tallies and room share codes without polling bottlenecks while exporting traces, logs, and metrics across Grafana, Loki, Tempo, and Prometheus.',
-    stack: ['Go 1.26', 'Gin', 'PostgreSQL 16', 'Redis 7', 'MinIO', 'WebSocket', 'OpenTelemetry', 'k6'],
-    topologyStages: ['Gin + WS', 'Redis ZSET', 'Postgres pgx', 'OTel Stack'],
+      'Eliminates polling bottlenecks on live ballot tallies while exporting metrics, logs, and distributed traces across Grafana, Loki, Tempo, and Prometheus.',
+    stack: ['Go 1.26', 'Gin', 'PostgreSQL', 'Redis', 'MinIO', 'WebSocket', 'OpenTelemetry', 'k6'],
     architecturePoints: [
       'PostgreSQL 16 persistence via pgx v5 with sqlc-generated queries and automatic startup migrations.',
       'Redis 7 sorted sets powering live room leaderboards alongside Gorilla WebSocket broadcast streams.',
@@ -212,21 +268,24 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'titip-in-web',
+    index: '03',
     name: 'Titip.in API',
+    year: '2026',
     repoFolder: 'titip-in-web',
     githubUrl: 'https://github.com/titip-in/titip-in-web',
     liveUrl: 'https://titipin.me',
+    image: '/images/projects/titip-in-web.png',
+    imageAlt: 'Titip.in API Explorer displaying semantic pgvector search endpoint, query parameters, and response schema',
     category: 'web',
     categoryLabel: 'Marketplace API & Vector Search',
     role: 'Backend API Architecture',
     summary:
-      'Headless Laravel 13 backend for personal shopper (Jastip) and preloved marketplaces with pgvector semantic search, multi-factor auth (email/Google/WA OTP), and analytics.',
+      'Headless Laravel 13 marketplace backend featuring pgvector semantic search, WhatsApp OTP & Google OAuth, and async Redis queue workers.',
     problemSolved:
       'Replaces brittle keyword matching with Gemini embedding pgvector search while offloading OTP dispatch, item boosting, and auto-expiry jobs to Redis queues.',
-    stack: ['Laravel 13', 'PHP 8.3', 'PostgreSQL pgvector', 'Redis 7', 'MinIO', 'Sanctum', 'Scramble'],
-    topologyStages: ['Sanctum + OTP', 'Laravel API', 'pgvector AI', 'MinIO + Queue'],
+    stack: ['Laravel 13', 'PHP 8.3', 'pgvector', 'Redis', 'MinIO', 'Sanctum', 'Scramble'],
     architecturePoints: [
-      'Multi-factor authentication combining JWT/Sanctum tokens, Google OAuth 2.0, email verification, and WhatsApp OTP.',
+      'Multi-factor authentication combining Sanctum tokens, Google OAuth 2.0, email verification, and WhatsApp OTP.',
       'Dedicated async queue workers generating Gemini embeddings for contextual /api/v1/search queries.',
       'Real-time view/click analytics, item boosting, tiered user system, and automated expiry closure.',
       'Flysystem S3 streaming to MinIO plus Dedoc Scramble OpenAPI docs deployed via GitHub Actions.',
@@ -235,18 +294,21 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'rag-notebook',
+    index: '04',
     name: 'RAG Notebook',
+    year: '2026',
     repoFolder: 'rag-notebook',
     githubUrl: 'https://github.com/alberdjuniawan/rag-notebook',
+    image: '/images/projects/rag-notebook.png',
+    imageAlt: 'RAG Notebook Streamlit Python UI showing indexed documents sidebar, Q&A answer, and expanded page citations',
     category: 'ai',
     categoryLabel: 'Durable Retrieval Pipeline',
     role: 'AI Systems & Workflow Design',
     summary:
-      'Citation-grounded document Q&A pipeline routing PDF/text ingestion and query steps through Inngest durable functions, Gemini embeddings, and Qdrant.',
+      'Citation-grounded PDF Q&A pipeline routing document ingestion and retrieval through Inngest durable functions, Gemini embeddings, and Qdrant.',
     problemSolved:
       'Gives document queries traceable [n] per-page citations and retryable step observability instead of opaque one-off LLM calls.',
-    stack: ['Python', 'FastAPI', 'Qdrant', 'Gemini Embeddings', 'Inngest', 'Streamlit', 'Pydantic'],
-    topologyStages: ['PDF Chunker', 'Inngest Step', 'Qdrant Store', 'Cited Answer'],
+    stack: ['Python', 'FastAPI', 'Qdrant', 'Inngest', 'Gemini Embeddings', 'Streamlit'],
     architecturePoints: [
       'Sentence-level PDF and text chunker preserving source page numbers on every vector payload.',
       'Batched Gemini embedding generation stored in Qdrant with Pydantic-validated service contracts.',
@@ -257,18 +319,21 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'anon-chat',
+    index: '05',
     name: 'Anon Chat',
+    year: '2026',
     repoFolder: 'anon-chat',
     githubUrl: 'https://github.com/alberdjuniawan/anon-chat',
+    image: '/images/projects/anon-chat.png',
+    imageAlt: 'Anon Chat live terminal session running Go Fiber v3, Redis persistence, REST JSON responses, and WebSocket hub events',
     category: 'systems',
-    categoryLabel: 'Clean-Architecture WebSocket Service',
+    categoryLabel: 'Real-Time WebSocket Service',
     role: 'Go Service Design',
     summary:
-      'Real-time anonymous chat server in Go (Fiber v3 + Redis + WebSocket) broadcasting ephemeral messages (capped at 50, 24h TTL) with XSS sanitization and rate limiting.',
+      'Ephemeral anonymous chat server in Go (Fiber v3 + Redis + WebSocket) capping message rings at 50 entries with 24h TTL and XSS sanitization.',
     problemSolved:
       'Delivers zero-auth instant WebSocket broadcasts with strict clean-architecture domain boundaries, server-side HTML escaping, and Redis TTL storage.',
-    stack: ['Go 1.25', 'Fiber v3', 'WebSocket', 'Redis 9', 'Validator v10', 'Docker'],
-    topologyStages: ['REST / WS', 'XSS Sanitize', 'Usecase', 'Redis TTL-24h'],
+    stack: ['Go 1.25', 'Fiber v3', 'WebSocket', 'Redis', 'Docker'],
     architecturePoints: [
       'Layered internal structure separating domain entities, usecase validation, HTTP/WS handlers, and Redis repos.',
       'Ephemeral message ring capped at 50 entries with 24-hour TTL and rate-limiting middleware.',
@@ -278,18 +343,21 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'vitatrack',
+    index: '06',
     name: 'VitaTrack',
+    year: '2026',
     repoFolder: 'vitatrack',
     githubUrl: 'https://github.com/alberdjuniawan/vitatrack',
+    image: '/images/projects/vitatrack.png',
+    imageAlt: 'VitaTrack dashboard displaying sleep duration, mood vs stress curves, physical activity, water intake, and weekly clinical insight',
     category: 'web',
-    categoryLabel: 'Health & Wellness Tracker',
-    role: 'Full-Stack Laravel & React Engineering',
+    categoryLabel: 'Health & Wellness App',
+    role: 'Full-Stack Laravel & React',
     summary:
-      'Personal health and wellness tracker logging daily mood, stress, sleep, activity, and hydration alongside weekly PHQ-9/GAD-7 screenings and early-warning insights.',
+      'Personal health and wellness tracker pairing daily mood, sleep, and hydration logs with weekly PHQ-9/GAD-7 screenings and Laravel AI insights.',
     problemSolved:
-      'Pairs daily wellness tracking and weekly clinical screening scores with Recharts dashboards, smart article recommendations, and Laravel AI insights.',
-    stack: ['Laravel 13', 'Laravel AI', 'Laravel Reverb', 'React', 'Recharts', 'Sanctum', 'Vite'],
-    topologyStages: ['React + Recharts', 'Sanctum API', 'PHQ-9 / GAD-7', 'Laravel AI'],
+      'Brings daily habit logs and weekly clinical screening scores together inside Recharts dashboards with real-time Reverb updates.',
+    stack: ['Laravel 13', 'React', 'Recharts', 'Laravel AI', 'Reverb', 'Sanctum'],
     architecturePoints: [
       'SPA entry served from Laravel with Vite React refresh, Recharts dashboards, and Sanctum-guarded /api routes.',
       'Daily mood, sleep, activity, and hydration logs plus weekly PHQ-9/GAD-7 mental health assessment scoring.',
@@ -299,37 +367,46 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const CAPABILITIES: CapabilityGroup[] = [
+export const INITIAL_TOOLKIT: ToolkitColumn[] = [
   {
-    id: 'go-realtime',
-    title: 'Concurrent Services & Network Systems',
-    description:
-      'Low-overhead Go backends with Gin and Fiber v3, WebSocket broadcasts, Redis sorted sets, plus hands-on L2/L3 routing (FRRouting, OSPF, BGP, RPKI, Open vSwitch).',
-    tools: ['Go 1.25 / 1.26', 'Gin & Fiber v3', 'Gorilla WebSocket', 'FRR / OSPF / BGP', 'Redis'],
-    appliedIn: 'VoteSystem, Anon Chat, FILKOM NetLab',
+    id: 'skills-languages',
+    heading: 'LLMOps & Languages',
+    items: [
+      'Large Language Model Operations (LLMOps)',
+      'MLOps & AI Observability',
+      'Go, Python, TypeScript',
+      'Java, C++, PHP, SQL',
+      'HTML & CSS',
+    ],
   },
   {
-    id: 'mlops-llm',
-    title: 'MLOps Pipelines, LLMs & Grounded RAG',
-    description:
-      'CPT/SFT educational LLM pipelines with MinHash deduplication and quantization alongside DVC/MLflow quality gates and citation-preserving Qdrant retrieval.',
-    tools: ['Python', 'FastAPI', 'MLflow & DVC', 'PyTorch', 'Qdrant', 'Inngest', 'MinHash'],
-    appliedIn: 'AITF KOMDIGI, Dengue MLOps, RAG Notebook',
+    id: 'frameworks',
+    heading: 'Libraries & Frameworks',
+    items: [
+      'Fiber, Gin, FastAPI, Express.js',
+      'React, Next.js, Vite',
+      'Laravel, Tailwind CSS, Framer Motion',
+      'Prisma, Node.js, Pydantic',
+      'OpenTelemetry',
+    ],
   },
   {
-    id: 'fullstack-laravel',
-    title: 'Marketplace & Product Platforms',
-    description:
-      'Headless and SPA-backed Laravel 13 applications with Sanctum, OAuth 2.0, WhatsApp OTP, pgvector semantic search, queue workers, and MinIO object storage.',
-    tools: ['Laravel 13', 'PHP 8.3', 'pgvector', 'MinIO S3', 'React + Next.js', 'Prisma'],
-    appliedIn: 'Titip.in API, VitaTrack, HOLOGY 9',
+    id: 'infra-databases',
+    heading: 'Tools, Platforms & Databases',
+    items: [
+      'PostgreSQL, MySQL, MongoDB, SQL Server, Redis',
+      'Docker, Docker Compose, Nginx, GitHub Actions, Jenkins',
+      'Grafana, Prometheus, Loki, Tempo',
+      'MinIO, Cloudflare, Azure, Linux, Git',
+      'Google Colab, Jupyter Notebook, Kaggle, Postman',
+    ],
   },
-  {
-    id: 'observability',
-    title: 'Cloud Infrastructure & Observability',
-    description:
-      'Containerized service operations, Nginx load balancing, and full telemetry across metrics, logs, and distributed traces with load testing via k6.',
-    tools: ['Prometheus', 'Grafana', 'Loki & Tempo', 'OpenTelemetry', 'Nginx', 'Docker', 'k6'],
-    appliedIn: 'BCC Cloud Infra, VoteSystem, Dengue MLOps',
-  },
+];
+
+export const INITIAL_CERTIFICATIONS: string[] = [
+  'Operasionalisasi LLM - AITF',
+  'Intermediate Deep Learning - AITF',
+  'Mastery In Deep Learning - AITF',
+  'Rekayasa Aplikasi LLM Terapan AITF',
+  'Associate Data Scientist + Python AITF',
 ];
