@@ -1,227 +1,208 @@
-import { useState } from 'react';
-import { ArrowDownRight, FolderGit2, Pause, Play } from 'lucide-react';
-import { OWNER_PROFILE, PROJECTS, type ProjectItem } from '../data/projects';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { ArrowDownRight } from 'lucide-react';
+import type { ProfileData } from '../data/projects';
+import { usePrefersReducedMotion } from '../hooks/useMotion';
+import { MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
 
-interface HeroSectionProps {
-  onInspectProject: (project: ProjectItem) => void;
+const MARQUEE_TOPICS = [
+  { label: 'LLMOps', accent: 'cream' },
+  { label: 'MLOps', accent: 'sky' },
+  { label: 'AI Observability', accent: 'cream' },
+  { label: 'Backend Development', accent: 'sky' },
+  { label: 'Cloud Infrastructure', accent: 'cream' },
+  { label: 'Go · Fiber · Gin', accent: 'sky' },
+  { label: 'Python · FastAPI · RAG', accent: 'cream' },
+  { label: 'Laravel · PostgreSQL · pgvector', accent: 'sky' },
+  { label: 'Docker · OpenTelemetry · Grafana', accent: 'cream' },
+] as const;
+
+function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
 }
 
-export function HeroSection({ onInspectProject }: HeroSectionProps) {
-  const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
-  const [tracePaused, setTracePaused] = useState(false);
-  const activeProject = PROJECTS.find((item) => item.id === selectedId) ?? PROJECTS[0];
+function LinkedInIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+interface HeroSectionProps {
+  profile: ProfileData;
+}
+
+export function HeroSection({ profile }: HeroSectionProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const reduced = usePrefersReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, -44]);
+  const textFade = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
   return (
-    <section id="top" className="px-6 py-12 sm:py-20 lg:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium tracking-[0.04em] text-[var(--cobalt-ink)]">
-            {OWNER_PROFILE.locationNote}
+    <section
+      ref={heroRef}
+      id="top"
+      className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 sm:pb-20 sm:pt-36"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_62%_at_34%_38%,rgba(5,10,24,0.78),rgba(5,10,24,0.34)_66%,transparent_100%)]"
+      />
+
+      <motion.div
+        style={reduced ? undefined : { y: textParallaxY, opacity: textFade }}
+        className="relative mx-auto max-w-6xl"
+      >
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: ORGANIC_EASE }}
+          className="text-sm font-medium text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)]"
+        >
+          <WaveText text="Alberd Juniawan · Dissecting & building real systems." />
+        </motion.p>
+
+        <h1 className="fluid-h1 mt-5 max-w-5xl font-bold text-[#f8fafc] drop-shadow-[0_4px_24px_rgba(4,7,18,0.85)]">
+          <MaskedLine delay={0.06}>
+            <WaveText text="Exploring how systems work," />
+          </MaskedLine>
+          <MaskedLine delay={0.14}>
+            <WaveText text="building" />{' '}
+            <span className="text-[#f4e3a4]">
+              <WaveText text="backends & AI" accentColor="#7eb3f7" />
+            </span>
+          </MaskedLine>
+          <MaskedLine delay={0.22}>
+            <WaveText text="that actually scale." />
+          </MaskedLine>
+        </h1>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.34, ease: ORGANIC_EASE }}
+          className="mt-8 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <p className="max-w-xl text-base leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg">
+            {profile.headlineIntro}
           </p>
 
-          <h1 className="fluid-h1 mt-4 text-[var(--text-main)]">
-            <span className="hero-line-reveal">Backend systems,</span>
-            <span className="hero-line-reveal hero-line-reveal-delay-1">
-              LLM &amp; MLOps pipelines,
-            </span>
-            <span className="hero-line-reveal hero-line-reveal-delay-2">
-              built for production telemetry.
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-prose text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-            I am <strong className="font-medium text-[var(--text-main)]">{OWNER_PROFILE.displayName}</strong>,
-            an Informatics Engineering undergraduate at Universitas Brawijaya (GPA 3.93). I work on
-            LLM pipelines at AITF (KOMDIGI x UB), lead Cloud Infra Ops at BCC, and teach Computer
-            Networks, DSA, and Databases while shipping Go, Python, and Laravel systems.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <a
-              href="#repositories"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--cobalt-accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--cobalt-hover)] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] focus-visible:ring-offset-2"
+              href="#work"
+              className="btn-l2r btn-l2r-gold group inline-flex min-h-11 items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
             >
-              <span>Inspect 6 repositories</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              <span>See what I built</span>
+              <ArrowDownRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             <a
-              href={OWNER_PROFILE.githubUrl}
+              href={profile.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium text-[var(--text-main)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--cobalt-ink)] hover:decoration-[var(--cobalt-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
+              aria-label="GitHub profile"
+              title="GitHub"
+              className="btn-l2r btn-l2r-subtle inline-flex h-11 w-11 items-center justify-center rounded-md"
             >
-              GitHub profile
+              <GitHubIcon className="h-[18px] w-[18px]" />
             </a>
 
             <a
-              href={OWNER_PROFILE.linkedinUrl}
+              href={profile.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium text-[var(--text-main)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--cobalt-ink)] hover:decoration-[var(--cobalt-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+              className="btn-l2r btn-l2r-subtle inline-flex h-11 w-11 items-center justify-center rounded-md"
             >
-              LinkedIn profile
+              <LinkedInIcon className="h-[18px] w-[18px]" />
             </a>
           </div>
+        </motion.div>
+
+      </motion.div>
+
+      <div
+        aria-hidden="true"
+        className="marquee-wrap relative mx-auto mt-14 max-w-6xl overflow-hidden py-6 sm:mt-16 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+      >
+        <svg
+          viewBox="0 0 1200 18"
+          fill="none"
+          preserveAspectRatio="none"
+          className="mb-3 h-3 w-full opacity-75"
+        >
+          <path
+            d="M0 9 C 220 2, 420 16, 640 9 C 860 2, 1040 15, 1200 8"
+            stroke="url(#ribbon-grad-top)"
+            strokeWidth="1.2"
+          />
+          <defs>
+            <linearGradient id="ribbon-grad-top" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="rgba(126,179,247,0.08)" />
+              <stop offset="35%" stopColor="rgba(126,179,247,0.45)" />
+              <stop offset="68%" stopColor="rgba(244,227,164,0.55)" />
+              <stop offset="100%" stopColor="rgba(126,179,247,0.08)" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div className="animate-marquee items-center gap-10 py-2">
+          {[...MARQUEE_TOPICS, ...MARQUEE_TOPICS].map((topic, i) => (
+            <span
+              key={`${topic.label}-${i}`}
+              className="inline-flex items-center gap-10 whitespace-nowrap"
+            >
+              <span
+                className={`text-base font-medium tracking-tight transition-colors duration-300 sm:text-lg ${
+                  topic.accent === 'cream'
+                    ? 'text-[#f8fafc] hover:text-[#f4e3a4]'
+                    : 'italic text-[#93c5fd] hover:text-[#f4e3a4]'
+                }`}
+              >
+                {topic.label}
+              </span>
+              <span className="text-[#f4e3a4]/75 drop-shadow-[0_0_8px_rgba(244,227,164,0.65)]">
+                <SparkStar className="h-3.5 w-3.5" />
+              </span>
+            </span>
+          ))}
         </div>
 
-        <aside
-          aria-label="Interactive architecture topology and repository switcher"
-          className="topology-card rounded-lg border border-[var(--border-line)] bg-[var(--bg-card)] p-5 shadow-xs"
+        <svg
+          viewBox="0 0 1200 18"
+          fill="none"
+          preserveAspectRatio="none"
+          className="mt-3 h-3 w-full opacity-75"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] pb-3">
-            <div className="flex items-center gap-2">
-              <FolderGit2 className="h-4 w-4 text-[var(--cobalt-ink)]" aria-hidden="true" />
-              <span className="font-mono text-xs font-medium text-[var(--text-muted)]">
-                ~/porto: live architecture trace
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setTracePaused((prev) => !prev)}
-                aria-pressed={tracePaused}
-                aria-label={tracePaused ? 'Resume pipeline signal animation' : 'Pause pipeline signal animation'}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--border-line)] bg-[var(--bg-page)] px-2.5 text-[11px] font-medium text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--cobalt-accent)] hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
-              >
-                {tracePaused ? (
-                  <>
-                    <Play className="h-3 w-3" aria-hidden="true" />
-                    <span>Play trace</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="h-3 w-3" aria-hidden="true" />
-                    <span>Pause trace</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Custom Cobalt 4-stage pipeline topology SVG */}
-          <div className="mt-4 rounded-md border border-[var(--border-tint)] bg-[var(--bg-tint)] p-3.5">
-            <svg
-              viewBox="0 0 420 56"
-              className="h-auto w-full"
-              role="img"
-              aria-label={`Pipeline flow for ${activeProject.name}: ${activeProject.topologyStages.join(' to ')}`}
-            >
-              <line
-                x1="52"
-                y1="18"
-                x2="368"
-                y2="18"
-                stroke="var(--border-tint)"
-                strokeWidth="2"
-              />
-              <line
-                x1="52"
-                y1="18"
-                x2="368"
-                y2="18"
-                stroke="var(--cobalt-accent)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                data-paused={tracePaused ? 'true' : 'false'}
-                className="cobalt-packet-trace"
-              />
-              {activeProject.topologyStages.map((stage, idx) => {
-                const x = 52 + idx * 105;
-                return (
-                  <g key={stage}>
-                    <circle
-                      cx={x}
-                      cy="18"
-                      r="7"
-                      fill="var(--cobalt-diagram-node)"
-                      stroke="var(--cobalt-accent)"
-                      strokeWidth="2.5"
-                    />
-                    <circle cx={x} cy="18" r="2.5" fill="var(--cobalt-accent)" />
-                    <text
-                      x={x}
-                      y="44"
-                      textAnchor="middle"
-                      fill="var(--cobalt-ink)"
-                      fontSize="10"
-                      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                      fontWeight="500"
-                    >
-                      {stage}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
-
-          <ul className="mt-3 divide-y divide-[var(--border-line)]" role="list">
-            {PROJECTS.map((project) => {
-              const isSelected = project.id === activeProject.id;
-              return (
-                <li key={project.id}>
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedId(project.id)}
-                    className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] ${
-                      isSelected
-                        ? 'bg-[var(--bg-tint)] ring-1 ring-[var(--border-tint)]'
-                        : 'hover:bg-[var(--bg-subtle)]'
-                    }`}
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate font-mono text-xs font-medium text-[var(--text-main)]">
-                        {project.repoFolder}/
-                      </span>
-                      <span className="block truncate text-xs text-[var(--text-muted)]">
-                        {project.categoryLabel}
-                      </span>
-                    </span>
-                    <span
-                      className={`shrink-0 rounded-sm px-2 py-0.5 font-mono text-[11px] font-medium transition-colors duration-150 ${
-                        isSelected
-                          ? 'bg-[var(--cobalt-accent)] text-white'
-                          : 'border border-[var(--border-line)] bg-[var(--bg-page)] text-[var(--text-muted)]'
-                      }`}
-                    >
-                      {project.stack[0]}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div
-            key={activeProject.id}
-            className="panel-swap-in mt-4 border-t border-[var(--border-line)] pt-4"
-          >
-            <p className="text-sm font-medium text-[var(--text-main)]">{activeProject.name}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
-              {activeProject.summary}
-            </p>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => onInspectProject(activeProject)}
-                className="inline-flex min-h-11 items-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 text-xs font-medium text-[var(--text-main)] transition-colors duration-150 hover:border-[var(--cobalt-accent)] hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
-              >
-                Inspect architecture
-              </button>
-              <a
-                href={activeProject.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center px-2 font-mono text-xs text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] rounded-sm"
-              >
-                Open repository
-              </a>
-            </div>
-          </div>
-        </aside>
+          <path
+            d="M0 10 C 200 16, 440 2, 660 10 C 880 17, 1060 3, 1200 10"
+            stroke="url(#ribbon-grad-bot)"
+            strokeWidth="1.2"
+          />
+          <defs>
+            <linearGradient id="ribbon-grad-bot" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="rgba(244,227,164,0.08)" />
+              <stop offset="35%" stopColor="rgba(244,227,164,0.5)" />
+              <stop offset="68%" stopColor="rgba(126,179,247,0.45)" />
+              <stop offset="100%" stopColor="rgba(244,227,164,0.08)" />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
     </section>
   );

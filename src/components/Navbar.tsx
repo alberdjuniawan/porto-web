@@ -1,172 +1,191 @@
 import { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
-import { OWNER_PROFILE } from '../data/projects';
-import { useActiveSection, useScrollProgress, type ThemeMode } from '../hooks/useMotion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { Menu, X } from 'lucide-react';
+import type { ProfileData } from '../data/projects';
+import { useActiveSection } from '../hooks/useMotion';
+import { ORGANIC_EASE } from './MotionPrimitives';
 
 const NAV_LINKS = [
+  { id: 'work', href: '#work', label: 'Work' },
+  { id: 'about', href: '#about', label: 'About' },
   { id: 'experience', href: '#experience', label: 'Experience' },
-  { id: 'case-study', href: '#case-study', label: 'Case Study' },
-  { id: 'repositories', href: '#repositories', label: 'Repositories' },
-  { id: 'capabilities', href: '#capabilities', label: 'Capabilities' },
+  { id: 'toolkit', href: '#toolkit', label: 'Toolkit' },
 ];
 
-const SECTION_IDS = ['top', 'experience', 'case-study', 'repositories', 'capabilities', 'contact'];
+const SECTION_IDS = ['top', 'work', 'about', 'experience', 'toolkit', 'contact'];
 
 interface NavbarProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
+  profile: ProfileData;
 }
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ profile }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const progress = useScrollProgress();
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
   const activeId = useActiveSection(SECTION_IDS);
+  const currentPillId = hoveredNav ?? (NAV_LINKS.some((l) => l.id === activeId) ? activeId : null);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border-line)] bg-[var(--bg-page)]">
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+      className="fixed left-1/2 top-4 z-40 w-[min(54rem,calc(100%-1.5rem))] -translate-x-1/2"
+    >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--cobalt-accent)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#f4e3a4] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#050a18]"
       >
-        Skip to main content
+        Skip to content
       </a>
 
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
+        className="relative overflow-hidden rounded-lg border border-[var(--border-celestial)] bg-[var(--night-glass)] px-3 py-2 shadow-[0_18px_50px_-14px_rgba(2,5,15,0.9)] backdrop-blur-2xl sm:px-4"
       >
-        <a
-          href="#top"
-          className="inline-flex min-h-11 items-center rounded-sm px-1 font-mono text-sm font-medium tracking-tight text-[var(--text-main)] transition-colors duration-150 hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] focus-visible:ring-offset-2"
-        >
-          {OWNER_PROFILE.handle}
-        </a>
+        <div className="flex items-center justify-between gap-4">
+          <a
+            href="#top"
+            aria-label={`${profile.displayName} home`}
+            className="group inline-flex min-h-10 items-center gap-2.5 rounded-md px-1.5 py-1 transition-opacity hover:opacity-90"
+          >
+            <motion.img
+              src="/images/brand-logo.png"
+              alt="AJ Logo"
+              whileHover={{ rotate: [-3, 4, 0] }}
+              transition={{ type: 'spring', stiffness: 300, damping: 16 }}
+              className="h-7 w-auto object-contain drop-shadow-[0_0_10px_rgba(244,227,164,0.28)]"
+            />
+            <span className="hidden text-sm font-semibold tracking-tight text-[#f8fafc] sm:inline">
+              {profile.shortName}
+            </span>
+          </a>
 
-        <div className="hidden items-center gap-6 md:flex">
-          <ul className="flex items-center gap-6">
+          <ul
+            onMouseLeave={() => setHoveredNav(null)}
+            className="hidden items-center gap-1 md:flex"
+          >
             {NAV_LINKS.map((link) => {
+              const isHighlighted = currentPillId === link.id;
               const isActive = activeId === link.id;
               return (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`relative inline-flex min-h-11 items-center text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] focus-visible:ring-offset-2 rounded-sm ${
-                      isActive
-                        ? 'text-[var(--cobalt-ink)]'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                    onMouseEnter={() => setHoveredNav(link.id)}
+                    className={`group relative inline-flex min-h-9 items-center rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                      isHighlighted ? 'text-[#f4e3a4]' : 'text-[#cbd5e1]'
                     }`}
                   >
-                    <span>{link.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute bottom-1.5 left-0 right-0 h-[2px] origin-left bg-[var(--cobalt-accent)] transition-transform duration-200 ${
-                        isActive ? 'scale-x-100' : 'scale-x-0'
-                      }`}
-                    />
+                    {isHighlighted && (
+                      <motion.span
+                        layoutId="nav-jelly-pill"
+                        aria-hidden="true"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 300,
+                          damping: 26,
+                          mass: 0.75,
+                        }}
+                        className="absolute inset-0 rounded-md border border-[#f4e3a4]/30 bg-[#12224d]/80"
+                      />
+                    )}
+                    <span className="nav-roll-wrap relative z-10">
+                      <span className="nav-roll-inner">
+                        <span>{link.label}</span>
+                        <span aria-hidden="true" className="text-[#f4e3a4]">
+                          {link.label}
+                        </span>
+                      </span>
+                    </span>
                   </a>
                 </li>
               );
             })}
           </ul>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === 'light' ? 'Switch to Midnight Cobalt theme' : 'Switch to Light theme'}
-              aria-pressed={theme === 'dark'}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] px-2.5 text-[var(--text-main)] transition-colors duration-150 hover:border-[var(--cobalt-accent)] hover:text-[var(--cobalt-ink)] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] focus-visible:ring-offset-2"
-            >
-              {theme === 'light' ? (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-
+          <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="inline-flex min-h-11 items-center rounded-md bg-[var(--cobalt-accent)] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--cobalt-hover)] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] focus-visible:ring-offset-2"
+              className="btn-l2r btn-l2r-gold hidden min-h-9 items-center rounded-md px-4 text-xs font-semibold sm:inline-flex"
             >
-              Contact
+              Say hello
             </a>
+
+            <button
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-panel"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-[var(--border-celestial)] bg-[#0b1533]/80 text-[#f8fafc] md:hidden"
+            >
+              {menuOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'light' ? 'Switch to Midnight Cobalt theme' : 'Switch to Light theme'}
-            aria-pressed={theme === 'dark'}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
-          >
-            {theme === 'light' ? (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-panel"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 text-xs font-medium text-[var(--text-main)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
-          >
-            {menuOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>{menuOpen ? 'Close' : 'Menu'}</span>
-          </button>
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-3 right-3 h-[1.5px] overflow-hidden bg-transparent"
+        >
+          <motion.div
+            className="h-full w-full origin-left bg-gradient-to-r from-[#7eb3f7] via-[#f4e3a4] to-[#f6c453] motion-reduce:hidden"
+            style={{ scaleX: smoothProgress }}
+          />
         </div>
       </nav>
 
-      {/* Scroll-linked Cobalt reading rail */}
-      <div
-        aria-hidden="true"
-        className="h-[2px] w-full overflow-hidden bg-transparent"
-      >
-        <div
-          className="h-full w-full origin-left bg-[var(--cobalt-accent)] transition-transform duration-100 ease-out motion-reduce:hidden"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-      </div>
-
-      {menuOpen && (
-        <div
-          id="mobile-nav-panel"
-          className="border-t border-[var(--border-line)] bg-[var(--bg-card)] px-6 py-4 md:hidden"
-        >
-          <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-sm text-sm font-medium text-[var(--text-main)] hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-nav-panel"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+            className="mt-2 overflow-hidden rounded-lg border border-[var(--border-celestial)] bg-[#060d22]/95 px-4 py-3 shadow-2xl backdrop-blur-2xl md:hidden"
+          >
+            <ul className="flex flex-col gap-1">
+              {NAV_LINKS.map((link, idx) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ x: -8, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ duration: 0.2, delay: idx * 0.04, ease: ORGANIC_EASE }}
                 >
-                  {link.label}
+                  <a
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-[#f8fafc] transition-colors hover:bg-[#12224d]/70 hover:text-[#f4e3a4]"
+                  >
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+              <li className="pt-2">
+                <a
+                  href="#contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="btn-l2r btn-l2r-gold inline-flex min-h-11 w-full items-center justify-center rounded-md px-5 text-sm font-semibold"
+                >
+                  Say hello
                 </a>
               </li>
-            ))}
-            <li className="mt-2 border-t border-[var(--border-line)] pt-3">
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-11 items-center rounded-md bg-[var(--cobalt-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--cobalt-hover)]"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
-    </header>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }
