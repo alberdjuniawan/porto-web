@@ -1,91 +1,77 @@
-import { useState } from 'react';
-import { Code2, RotateCcw, Search } from 'lucide-react';
-import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/projects';
-import { useSectionReveal } from '../hooks/useMotion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
+import { ArrowUpRight, LayoutGrid, List } from 'lucide-react';
+import type { ProjectCategory, ProjectItem } from '../data/projects';
+import { handleSpotlightMove, usePrefersReducedMotion } from '../hooks/useMotion';
+import {
+  CardStarBurst,
+  ConstellationDivider,
+  EditorialReveal,
+  ORGANIC_EASE,
+  TiltFrame,
+  VIEWPORT_CONFIG,
+  WaveText,
+} from './MotionPrimitives';
 
 type FilterValue = 'all' | ProjectCategory;
+type ViewMode = 'grid' | 'index';
 
 const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
-  { value: 'all', label: 'All (6)' },
-  { value: 'systems', label: 'Systems & Go' },
-  { value: 'ai', label: 'AI & MLOps' },
-  { value: 'web', label: 'Web Platforms' },
+  { value: 'all', label: 'All' },
+  { value: 'systems', label: 'Systems' },
+  { value: 'ai', label: 'AI & Data' },
+  { value: 'web', label: 'Web' },
 ];
 
 interface ProjectsSectionProps {
+  projects: ProjectItem[];
   onInspectProject: (project: ProjectItem) => void;
 }
 
-export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
+export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<FilterValue>('all');
-  const [query, setQuery] = useState('');
-  const { ref, visible } = useSectionReveal<HTMLElement>();
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [hoveredIndexProject, setHoveredIndexProject] = useState<ProjectItem | null>(null);
+  const reduced = usePrefersReducedMotion();
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const listRef = useRef<HTMLDivElement>(null);
+  const cursorX = useMotionValue(-200);
+  const cursorY = useMotionValue(-200);
+  const smoothX = useSpring(cursorX, { stiffness: 190, damping: 24 });
+  const smoothY = useSpring(cursorY, { stiffness: 190, damping: 24 });
 
-  const visibleProjects = PROJECTS.filter((project) => {
-    const matchesCategory = filter === 'all' || project.category === filter;
-    if (!matchesCategory) return false;
-    if (!normalizedQuery) return true;
-    return (
-      project.name.toLowerCase().includes(normalizedQuery) ||
-      project.summary.toLowerCase().includes(normalizedQuery) ||
-      project.stack.some((tech) => tech.toLowerCase().includes(normalizedQuery))
-    );
-  });
-
-  const handleReset = () => {
-    setFilter('all');
-    setQuery('');
+  const handleIndexMouseEnter = (project: ProjectItem, e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!reduced && listRef.current && hoveredIndexProject === null) {
+      const rect = listRef.current.getBoundingClientRect();
+      cursorX.jump(e.clientX - rect.left);
+      cursorY.jump(e.clientY - rect.top);
+    }
+    setHoveredIndexProject(project);
   };
+
+  const visibleProjects = projects.filter(
+    (project) => filter === 'all' || project.category === filter,
+  );
 
   return (
     <section
-      id="repositories"
-      ref={ref}
-      data-visible={visible}
-      className="section-reveal px-6 py-16 sm:py-24"
+      id="work"
+      className="relative bg-gradient-to-b from-transparent via-[#050a18]/44 to-[#050a18]/64 px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 border-b border-[var(--border-line)] pb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.04em] text-[var(--cobalt-ink)]">
-              Selected Repositories
-            </p>
-            <h2 className="fluid-h2 mt-2 text-[var(--text-main)]">
-              Six systems across Go, Python, and Laravel
+        <EditorialReveal className="flex flex-col gap-6 pb-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_16px_rgba(4,7,18,0.85)]">
+              <WaveText text="Selected Work" />
             </h2>
+            <p className="mt-2 text-base text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)]">
+              Experiments, production backends, and AI pipelines I have built.
+            </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <div>
-              <label
-                htmlFor="repo-search"
-                className="block text-xs font-medium text-[var(--text-muted)]"
-              >
-                Search stack or project
-              </label>
-              <div className="relative mt-1.5">
-                <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="repo-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Go, pgvector, MLflow..."
-                  className="min-h-11 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] pl-9 pr-3 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] sm:w-56"
-                />
-              </div>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Filter repositories by category"
-              className="flex flex-wrap gap-2"
-            >
+          <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end sm:gap-6">
+            <div role="group" aria-label="Filter projects by category" className="flex flex-wrap items-center gap-5 sm:gap-6">
               {FILTER_OPTIONS.map((option) => {
                 const active = filter === option.value;
                 return (
@@ -94,131 +80,295 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFilter(option.value)}
-                    className={`min-h-11 rounded-md px-3.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] focus-visible:ring-offset-2 ${
-                      active
-                        ? 'bg-[var(--cobalt-accent)] text-white'
-                        : 'border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-main)] hover:border-[var(--cobalt-accent)] hover:text-[var(--cobalt-ink)]'
+                    className={`relative pb-2 text-sm font-medium transition-colors ${
+                      active ? 'text-[#f4e3a4]' : 'text-[#94a3b8] hover:text-[#f8fafc]'
                     }`}
                   >
-                    {option.label}
+                    <span>{option.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="work-filter-underline"
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#f4e3a4] to-[#7eb3f7]"
+                      />
+                    )}
                   </button>
                 );
               })}
             </div>
-          </div>
-        </div>
 
-        {visibleProjects.length === 0 ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mt-10 rounded-lg border border-[var(--border-line)] bg-[var(--bg-card)] p-8 text-left"
-          >
-            <h3 className="font-sans text-base font-medium text-[var(--text-main)]">
-              No repositories match &ldquo;{query}&rdquo;
-              {filter !== 'all' ? ` in ${filter}` : ''}.
-            </h3>
-            <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-              Try another technology keyword (such as Go, Laravel, Qdrant, or Redis) or reset the
-              active filter.
-            </p>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--cobalt-accent)] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[var(--cobalt-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
+            <div className="flex items-center gap-1 border-l border-[var(--border-celestial)] pl-4">
+              <button
+                type="button"
+                aria-pressed={viewMode === 'grid'}
+                onClick={() => setViewMode('grid')}
+                aria-label="Grid view"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+                  viewMode === 'grid'
+                    ? 'bg-[#0e1a3d] text-[#f4e3a4]'
+                    : 'text-[#94a3b8] hover:text-[#f8fafc]'
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'index'}
+                onClick={() => setViewMode('index')}
+                aria-label="List view"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+                  viewMode === 'index'
+                    ? 'bg-[#0e1a3d] text-[#f4e3a4]'
+                    : 'text-[#94a3b8] hover:text-[#f8fafc]'
+                }`}
+              >
+                <List className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </EditorialReveal>
+
+        <ConstellationDivider />
+
+        <AnimatePresence mode="wait">
+          {viewMode === 'index' ? (
+            <motion.div
+              key="index-view"
+              ref={listRef}
+              onPointerMove={(e) => {
+                if (reduced || !listRef.current) return;
+                const rect = listRef.current.getBoundingClientRect();
+                cursorX.set(e.clientX - rect.left);
+                cursorY.set(e.clientY - rect.top);
+              }}
+              onPointerLeave={() => setHoveredIndexProject(null)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="relative mt-4 divide-y divide-[var(--border-celestial)] border-b border-[var(--border-celestial)]"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset filters</span>
-            </button>
-          </div>
-        ) : (
-          <div
-            key={`${filter}-${normalizedQuery}`}
-            className="panel-swap-in mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12"
-          >
-            {visibleProjects.map((project) => {
-              const gridSpan =
-                filter === 'all' && !normalizedQuery
-                  ? `md:col-span-1 ${project.spanClass}`
-                  : 'md:col-span-1 lg:col-span-6';
+              {visibleProjects.map((project) => {
+                const isDimmed =
+                  hoveredIndexProject !== null && hoveredIndexProject.id !== project.id;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => onInspectProject(project)}
+                    onPointerEnter={(e) => handleIndexMouseEnter(project, e)}
+                    style={{ opacity: isDimmed ? 0.3 : 1 }}
+                    className="group flex w-full flex-col gap-2 py-8 text-left transition-opacity duration-300 md:flex-row md:items-center md:justify-between"
+                  >
+                    <div className="flex items-baseline gap-5">
+                      <span className="font-mono text-xs text-[#f4e3a4]/75">{project.index}</span>
+                      <h3 className="text-2xl font-semibold tracking-tight text-[#f8fafc] transition-all duration-300 ease-out group-hover:translate-x-3 group-hover:text-[#f4e3a4] sm:text-4xl">
+                        {project.name}
+                      </h3>
+                    </div>
 
-              return (
-                <article
-                  key={project.id}
-                  className={`${gridSpan} group flex flex-col justify-between rounded-lg border border-[var(--border-line)] bg-[var(--bg-card)] p-6 transition-[border-color,box-shadow] duration-150 hover:border-[var(--cobalt-accent)] hover:shadow-md`}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-medium text-[var(--cobalt-ink)]">
+                    <div className="flex items-center gap-6 pl-9 text-sm text-[#cbd5e1] md:pl-0">
+                      <span className="transition-colors group-hover:text-[#f8fafc]">
                         {project.categoryLabel}
                       </span>
-                      <span className="rounded-sm border border-[var(--border-line)] bg-[var(--bg-page)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                        {project.repoFolder}
-                      </span>
+                      <span className="text-[#94a3b8]">{project.year}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-[#94a3b8] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#f4e3a4]"
+                        aria-hidden="true"
+                      />
                     </div>
+                  </button>
+                );
+              })}
 
-                    <h3 className="mt-3 text-xl text-[var(--text-main)] transition-colors duration-150 group-hover:text-[var(--cobalt-ink)]">
-                      {project.name}
-                    </h3>
-                    <p className="mt-2.5 max-w-prose text-sm leading-relaxed text-[var(--text-muted)]">
-                      {project.summary}
-                    </p>
+              <AnimatePresence>
+                {hoveredIndexProject && !reduced && (
+                  <motion.div
+                    key="cursor-preview"
+                    aria-hidden="true"
+                    style={{
+                      x: smoothX,
+                      y: smoothY,
+                      translateX: '18px',
+                      translateY: '-55%',
+                    }}
+                    initial={{ scale: 0.72, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.78, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: ORGANIC_EASE }}
+                    className="pointer-events-none absolute left-0 top-0 z-20 hidden w-80 overflow-hidden rounded-lg border border-[#f4e3a4]/45 bg-[#060c1d] shadow-[0_24px_60px_-15px_rgba(4,7,18,0.95)] lg:block"
+                  >
+                    <img
+                      src={hoveredIndexProject.image}
+                      alt=""
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="grid-view"
+              layout
+              onMouseLeave={() => setHoveredCardId(null)}
+              className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-12"
+            >
+              <AnimatePresence mode="popLayout">
+                {visibleProjects.map((project, idx) => {
+                  const gridSpan =
+                    filter === 'all'
+                      ? `md:col-span-1 ${project.spanClass}`
+                      : 'md:col-span-1 lg:col-span-6';
 
-                    <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-                      {project.problemSolved}
-                    </p>
-                  </div>
-
-                  <div className="mt-6">
-                    <ul className="flex flex-wrap gap-1.5" aria-label={`${project.name} tech stack`}>
-                      {project.stack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-sm border border-[var(--border-line)] bg-[var(--bg-page)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-line)] pt-4">
-                      <button
-                        type="button"
-                        onClick={() => onInspectProject(project)}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 text-xs font-medium text-[var(--text-main)] transition-colors duration-150 hover:border-[var(--cobalt-accent)] hover:bg-[var(--bg-tint)] hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)]"
-                      >
-                        <Code2 className="h-3.5 w-3.5 text-[var(--cobalt-ink)]" aria-hidden="true" />
-                        <span>Inspect architecture</span>
-                      </button>
-
-                      <div className="flex items-center gap-4">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex min-h-11 items-center px-1 text-xs font-medium text-[var(--cobalt-ink)] underline underline-offset-4 hover:text-[var(--text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] rounded-sm"
-                          >
-                            Live site
-                          </a>
-                        )}
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-11 items-center px-1 text-xs font-medium text-[var(--text-main)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--cobalt-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cobalt-accent)] rounded-sm"
-                        >
-                          GitHub
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+                  return (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      gridSpan={gridSpan}
+                      delay={Math.min(idx * 0.06, 0.28)}
+                      variant={idx}
+                      isDimmed={hoveredCardId !== null && hoveredCardId !== project.id}
+                      onHoverChange={(hovering) => setHoveredCardId(hovering ? project.id : null)}
+                      onInspect={onInspectProject}
+                    />
+                  );
+                })}
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
+  );
+}
+
+interface ProjectCardProps {
+  project: ProjectItem;
+  gridSpan: string;
+  delay: number;
+  variant: number;
+  isDimmed: boolean;
+  onHoverChange: (hovering: boolean) => void;
+  onInspect: (project: ProjectItem) => void;
+}
+
+function ProjectCard({
+  project,
+  gridSpan,
+  delay,
+  variant,
+  isDimmed,
+  onHoverChange,
+  onInspect,
+}: ProjectCardProps) {
+  const [cardHovered, setCardHovered] = useState(false);
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      viewport={VIEWPORT_CONFIG}
+      transition={{ duration: 0.55, delay, ease: ORGANIC_EASE }}
+      style={{ opacity: isDimmed ? 0.72 : 1 }}
+      className={`${gridSpan} relative transition-opacity duration-350 ${cardHovered ? 'z-20' : 'z-0'}`}
+    >
+      {/* Natural stardust dispersion emerging from BEHIND the 3D tilted card */}
+      <CardStarBurst active={cardHovered} variant={variant} />
+
+      <TiltFrame maxDeg={3} className="relative z-10 h-full">
+        <article
+          onPointerMove={handleSpotlightMove}
+          onMouseEnter={() => {
+            setCardHovered(true);
+            onHoverChange(true);
+          }}
+          onMouseLeave={() => {
+            setCardHovered(false);
+            onHoverChange(false);
+          }}
+          className="celestial-card starlight-surface magical-border-rim group relative flex h-full flex-col justify-between p-4 hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)] sm:p-5"
+        >
+          <div className="relative z-10">
+            {/* Simple clickable image showcase */}
+            <div
+              onClick={() => onInspect(project)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onInspect(project);
+                }
+              }}
+              aria-label={`Open ${project.name} details`}
+              className="brush-sheen relative aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md border border-white/10 bg-[#050a18] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4e3a4]"
+            >
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {/* Clean simple card info */}
+            <div className="mt-4 flex items-baseline justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => onInspect(project)}
+                className="text-left text-lg font-bold tracking-tight text-[#f8fafc] transition-colors duration-300 group-hover:text-[#f4e3a4] sm:text-xl"
+              >
+                <WaveText text={project.name} liftPx={3} />
+              </button>
+              <span className="shrink-0 text-xs text-[#94a3b8]">
+                {project.categoryLabel}
+              </span>
+            </div>
+
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#cbd5e1]">
+              {project.summary}
+            </p>
+          </div>
+
+          <div className="relative z-10 mt-4 flex items-center justify-between gap-4 border-t border-[var(--border-celestial)] pt-3.5 text-xs">
+            <button
+              type="button"
+              onClick={() => onInspect(project)}
+              className="hover-underline-wipe inline-flex min-h-9 items-center gap-1 font-medium text-[#e2e8f0] hover:text-[#f4e3a4]"
+            >
+              <span>Details</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
+            <div className="flex items-center gap-4">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover-underline-wipe inline-flex min-h-9 items-center gap-1 font-medium text-[#7eb3f7] hover:text-[#f4e3a4]"
+                >
+                  <span>Live</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover-underline-wipe inline-flex min-h-9 items-center gap-1 font-medium text-[#cbd5e1] hover:text-[#f4e3a4]"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+      </TiltFrame>
+    </motion.div>
   );
 }
