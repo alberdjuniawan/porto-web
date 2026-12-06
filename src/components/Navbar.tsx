@@ -35,7 +35,7 @@ export function Navbar({ profile }: NavbarProps) {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      className="fixed left-1/2 top-4 z-40 w-[min(54rem,calc(100%-1.5rem))] -translate-x-1/2"
+      className="fixed left-1/2 top-3 z-40 w-[min(54rem,calc(100%-1rem))] -translate-x-1/2 sm:top-4 sm:w-[min(54rem,calc(100%-1.5rem))]"
     >
       <a
         href="#main-content"
@@ -46,7 +46,7 @@ export function Navbar({ profile }: NavbarProps) {
 
       <nav
         aria-label="Primary navigation"
-        className="relative overflow-hidden rounded-lg border border-[var(--border-celestial)] bg-[var(--night-glass)] px-3 py-2 shadow-[0_18px_50px_-14px_rgba(2,5,15,0.9)] backdrop-blur-2xl sm:px-4"
+        className="relative overflow-hidden rounded-lg border border-[var(--border-celestial)] bg-[#060d22]/88 px-3 py-2 shadow-[0_18px_50px_-14px_rgba(2,5,15,0.9)] backdrop-blur-md sm:px-4"
       >
         <div className="flex items-center justify-between gap-4">
           <a
@@ -61,7 +61,7 @@ export function Navbar({ profile }: NavbarProps) {
               transition={{ type: 'spring', stiffness: 300, damping: 16 }}
               className="h-7 w-auto object-contain drop-shadow-[0_0_10px_rgba(244,227,164,0.28)]"
             />
-            <span className="hidden text-sm font-semibold tracking-tight text-[#f8fafc] sm:inline">
+            <span className="truncate text-xs font-semibold tracking-tight text-[#f8fafc] sm:text-sm">
               {profile.shortName}
             </span>
           </a>
@@ -154,7 +154,7 @@ export function Navbar({ profile }: NavbarProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-            className="mt-2 overflow-hidden rounded-lg border border-[var(--border-celestial)] bg-[#060d22]/95 px-4 py-3 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="mt-2 overflow-hidden rounded-lg border border-[var(--border-celestial)] bg-[#060d22]/96 px-4 py-3 shadow-2xl backdrop-blur-md md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link, idx) => (

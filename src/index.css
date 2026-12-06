@@ -63,14 +63,14 @@
 }
 
 .fluid-h1 {
-  font-size: clamp(2.15rem, 1.35rem + 4.2vw, 4.9rem);
-  line-height: 1.05;
+  font-size: clamp(1.85rem, 1.2rem + 3.6vw, 4.75rem);
+  line-height: 1.07;
   letter-spacing: -0.025em;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.65rem, 1.2rem + 2vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(1.55rem, 1.15rem + 1.85vw, 2.85rem);
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
@@ -160,34 +160,37 @@
     color 320ms var(--ease-silk) 20ms;
 }
 
-.wave-phrase[data-lift="lg"] .wave-char:hover {
-  transform: translate3d(0, -3px, 0) rotate(-3deg);
-  color: var(--wave-accent, #f4e3a4);
-}
-.wave-phrase[data-lift="lg"] .wave-char:has(+ .wave-char:hover) {
-  transform: translate3d(0, -1.5px, 0) rotate(-1.4deg);
-  transition-delay: 45ms;
-}
-.wave-phrase[data-lift="lg"] .wave-char:hover + .wave-char {
-  transform: translate3d(0, -1.5px, 0) rotate(1.4deg);
-  transition-delay: 45ms;
-}
+@media (hover: hover) and (pointer: fine) {
+  .wave-phrase[data-lift="lg"] .wave-char:hover {
+    transform: translate3d(0, -3px, 0) rotate(-3deg);
+    color: var(--wave-accent, #f4e3a4);
+  }
+  .wave-phrase[data-lift="lg"] .wave-char:has(+ .wave-char:hover) {
+    transform: translate3d(0, -1.5px, 0) rotate(-1.4deg);
+    transition-delay: 45ms;
+  }
+  .wave-phrase[data-lift="lg"] .wave-char:hover + .wave-char {
+    transform: translate3d(0, -1.5px, 0) rotate(1.4deg);
+    transition-delay: 45ms;
+  }
 
-.wave-phrase[data-lift="sm"] .wave-char:hover {
-  transform: translate3d(0, -2px, 0) rotate(-2deg);
-  color: var(--wave-accent, #f4e3a4);
-}
-.wave-phrase[data-lift="sm"] .wave-char:has(+ .wave-char:hover) {
-  transform: translate3d(0, -0.8px, 0) rotate(-0.8deg);
-  transition-delay: 40ms;
-}
-.wave-phrase[data-lift="sm"] .wave-char:hover + .wave-char {
-  transform: translate3d(0, -0.8px, 0) rotate(0.8deg);
-  transition-delay: 40ms;
+  .wave-phrase[data-lift="sm"] .wave-char:hover {
+    transform: translate3d(0, -2px, 0) rotate(-2deg);
+    color: var(--wave-accent, #f4e3a4);
+  }
+  .wave-phrase[data-lift="sm"] .wave-char:has(+ .wave-char:hover) {
+    transform: translate3d(0, -0.8px, 0) rotate(-0.8deg);
+    transition-delay: 40ms;
+  }
+  .wave-phrase[data-lift="sm"] .wave-char:hover + .wave-char {
+    transform: translate3d(0, -0.8px, 0) rotate(0.8deg);
+    transition-delay: 40ms;
+  }
 }
 
 /* Shared celestial card surface without backdrop-filter downsampling */
 .celestial-card {
+  contain: layout style;
   border-radius: 0.5rem;
   border: 1px solid var(--border-celestial);
   background: rgba(7, 14, 35, 0.92);
@@ -197,91 +200,91 @@
     box-shadow 300ms var(--ease-silk);
 }
 
-.celestial-card:hover {
-  border-color: rgba(244, 227, 164, 0.35);
-}
-
 /* Warm painting brushstroke reflection following pointer */
 .starlight-surface {
   position: relative;
 }
 
-.starlight-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 400ms var(--ease-silk);
-  background: radial-gradient(
-    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(244, 227, 164, 0.095),
-    rgba(126, 179, 247, 0.05) 45%,
-    transparent 72%
-  );
-  z-index: 1;
-}
-
-.starlight-surface:hover::before {
-  opacity: 1;
-}
-
-/* Cursor-tracked 1px starlight rim border glow */
 .magical-border-rim {
   position: relative;
 }
 
-.magical-border-rim::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 420ms var(--ease-silk);
-  background: radial-gradient(
-    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(244, 227, 164, 0.78),
-    rgba(126, 179, 247, 0.38) 42%,
-    transparent 72%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  z-index: 2;
-}
-
-.magical-border-rim:hover::after {
-  opacity: 1;
-}
-
-/* Painterly cream-gold sweep sheen on card hover */
 .brush-sheen {
   position: relative;
   overflow: hidden;
 }
 
-.brush-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 25%,
-    rgba(244, 227, 164, 0.14) 50%,
-    transparent 75%
-  );
-  transform: translate3d(-120%, 0, 0);
-  transition: transform 760ms var(--ease-silk);
-}
+@media (hover: hover) and (pointer: fine) {
+  .celestial-card:hover {
+    border-color: rgba(244, 227, 164, 0.35);
+  }
 
-.group:hover .brush-sheen::after {
-  transform: translate3d(120%, 0, 0);
+  .starlight-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-silk);
+    background: radial-gradient(
+      520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(244, 227, 164, 0.095),
+      rgba(126, 179, 247, 0.05) 45%,
+      transparent 72%
+    );
+    z-index: 1;
+  }
+
+  .starlight-surface:hover::before {
+    opacity: 1;
+  }
+
+  .magical-border-rim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 420ms var(--ease-silk);
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(244, 227, 164, 0.78),
+      rgba(126, 179, 247, 0.38) 42%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 2;
+  }
+
+  .magical-border-rim:hover::after {
+    opacity: 1;
+  }
+
+  .brush-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(244, 227, 164, 0.14) 50%,
+      transparent 75%
+    );
+    transform: translate3d(-120%, 0, 0);
+    transition: transform 760ms var(--ease-silk);
+  }
+
+  .group:hover .brush-sheen::after {
+    transform: translate3d(120%, 0, 0);
+  }
 }
 
 /* Flowing golden underline on links */

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
-import { usePrefersReducedMotion } from '../hooks/useMotion';
+import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 import { MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
@@ -40,6 +40,8 @@ interface HeroSectionProps {
 export function HeroSection({ profile }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
+  const canHover = useCanHover();
+  const enableParallax = canHover && !reduced;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -53,7 +55,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
     <section
       ref={heroRef}
       id="top"
-      className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 sm:pb-20 sm:pt-36"
+      className="relative overflow-hidden px-4 pb-10 pt-24 sm:px-6 sm:pb-20 sm:pt-36"
     >
       <div
         aria-hidden="true"
@@ -61,25 +63,25 @@ export function HeroSection({ profile }: HeroSectionProps) {
       />
 
       <motion.div
-        style={reduced ? undefined : { y: textParallaxY, opacity: textFade }}
+        style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}
         className="relative mx-auto max-w-6xl"
       >
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: ORGANIC_EASE }}
-          className="text-sm font-medium text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)]"
+          className="text-xs font-medium text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)] sm:text-sm"
         >
           <WaveText text="Alberd Juniawan · Dissecting & building real systems." />
         </motion.p>
 
-        <h1 className="fluid-h1 mt-5 max-w-5xl font-bold text-[#f8fafc] drop-shadow-[0_4px_24px_rgba(4,7,18,0.85)]">
+        <h1 className="fluid-h1 mt-4 max-w-5xl font-bold text-[#f8fafc] drop-shadow-[0_4px_24px_rgba(4,7,18,0.85)] sm:mt-5">
           <MaskedLine delay={0.06}>
             <WaveText text="Exploring how systems work," />
           </MaskedLine>
           <MaskedLine delay={0.14}>
             <WaveText text="building" />{' '}
-            <span className="text-[#f4e3a4]">
+            <span className="inline-block whitespace-nowrap text-[#f4e3a4]">
               <WaveText text="backends & AI" accentColor="#7eb3f7" />
             </span>
           </MaskedLine>
@@ -92,9 +94,9 @@ export function HeroSection({ profile }: HeroSectionProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.34, ease: ORGANIC_EASE }}
-          className="mt-8 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between"
+          className="mt-6 flex flex-col gap-6 sm:mt-8 lg:flex-row lg:items-end lg:justify-between"
         >
-          <p className="max-w-xl text-base leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg">
+          <p className="max-w-xl text-sm leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg">
             {profile.headlineIntro}
           </p>
 
@@ -138,7 +140,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
       <div
         aria-hidden="true"
-        className="marquee-wrap relative mx-auto mt-14 max-w-6xl overflow-hidden py-6 sm:mt-16 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+        className="marquee-wrap relative mx-auto mt-10 max-w-6xl overflow-hidden py-4 sm:mt-16 sm:py-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
       >
         <svg
           viewBox="0 0 1200 18"
@@ -161,14 +163,14 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </defs>
         </svg>
 
-        <div className="animate-marquee items-center gap-10 py-2">
+        <div className="animate-marquee items-center gap-6 py-2 sm:gap-10">
           {[...MARQUEE_TOPICS, ...MARQUEE_TOPICS].map((topic, i) => (
             <span
               key={`${topic.label}-${i}`}
-              className="inline-flex items-center gap-10 whitespace-nowrap"
+              className="inline-flex items-center gap-6 whitespace-nowrap sm:gap-10"
             >
               <span
-                className={`text-base font-medium tracking-tight transition-colors duration-300 sm:text-lg ${
+                className={`text-sm font-medium tracking-tight transition-colors duration-300 sm:text-lg ${
                   topic.accent === 'cream'
                     ? 'text-[#f8fafc] hover:text-[#f4e3a4]'
                     : 'italic text-[#93c5fd] hover:text-[#f4e3a4]'

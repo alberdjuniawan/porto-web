@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, MapPin, Send } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
-import { handleSpotlightMove } from '../hooks/useMotion';
+import { handleSpotlightMove, useCanHover } from '../hooks/useMotion';
 import { CardStarBurst, EditorialReveal, ORGANIC_EASE, WaveText } from './MotionPrimitives';
 
 interface ContactFooterProps {
@@ -17,6 +17,7 @@ export function ContactFooter({ profile }: ContactFooterProps) {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [dispatched, setDispatched] = useState(false);
+  const canHover = useCanHover();
 
   async function handleCopyEmail() {
     try {
@@ -52,14 +53,14 @@ export function ContactFooter({ profile }: ContactFooterProps) {
     <>
       <section
         id="contact"
-        className="relative overflow-x-clip border-t border-[var(--border-celestial)] bg-[#050a18]/20 px-4 py-20 text-[#f8fafc] sm:px-6 sm:py-28"
+        className="relative scroll-mt-20 overflow-x-clip border-t border-[var(--border-celestial)] bg-[#050a18]/20 px-4 py-14 text-[#f8fafc] sm:scroll-mt-24 sm:px-6 sm:py-24"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_68%_65%_at_25%_48%,rgba(5,10,24,0.78),rgba(5,10,24,0.34)_66%,transparent_100%)]"
         />
-        <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <EditorialReveal className="flex flex-col justify-between space-y-8">
+        <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-12">
+          <EditorialReveal className="flex flex-col justify-between space-y-6 sm:space-y-8">
             <div>
               <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_18px_rgba(4,7,18,0.85)]">
                 <WaveText text="Let's build something" />{' '}
@@ -67,7 +68,7 @@ export function ContactFooter({ profile }: ContactFooterProps) {
                   <WaveText text="together." accentColor="#7eb3f7" />
                 </span>
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)]">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:mt-4 sm:text-base">
                 Open to backend engineering, MLOps, LLM pipelines, or hard system challenges. Drop a message or grab my email directly.
               </p>
             </div>
@@ -142,13 +143,13 @@ export function ContactFooter({ profile }: ContactFooterProps) {
           </EditorialReveal>
 
           <EditorialReveal delay={0.1} className="relative">
-            <CardStarBurst active={formHovered} variant={3} />
+            {canHover && <CardStarBurst active={formHovered} variant={3} />}
             <form
               onSubmit={handleFormSubmit}
-              onPointerMove={handleSpotlightMove}
-              onMouseEnter={() => setFormHovered(true)}
-              onMouseLeave={() => setFormHovered(false)}
-              className="celestial-card starlight-surface magical-border-rim relative z-10 p-6 sm:p-8"
+              onPointerMove={canHover ? handleSpotlightMove : undefined}
+              onMouseEnter={canHover ? () => setFormHovered(true) : undefined}
+              onMouseLeave={canHover ? () => setFormHovered(false) : undefined}
+              className="celestial-card starlight-surface magical-border-rim relative z-10 p-5 sm:p-8"
             >
                 <div className="relative z-10 space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -192,7 +193,7 @@ export function ContactFooter({ profile }: ContactFooterProps) {
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Backend role, MLOps architecture, or collaboration"
+                      placeholder="Backend role, MLOps, or collaboration"
                       className="mt-1.5 w-full rounded-md border border-[var(--border-celestial)] bg-[#050a18]/85 px-3.5 py-2.5 text-sm text-[#f8fafc] placeholder:text-[#64748b] transition-colors focus:border-[#f4e3a4] focus:outline-none"
                     />
                   </div>
@@ -233,7 +234,7 @@ export function ContactFooter({ profile }: ContactFooterProps) {
         </div>
       </section>
 
-      <footer className="relative border-t border-[var(--border-celestial)] bg-[#050a18]/58 px-4 py-8 backdrop-blur-md sm:px-6">
+      <footer className="relative border-t border-[var(--border-celestial)] bg-[#050a18]/58 px-4 py-7 backdrop-blur-sm sm:px-6 sm:py-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 text-xs text-[#94a3b8]">
             <img

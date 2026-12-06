@@ -44,7 +44,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
     <AnimatePresence>
       {project && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-dialog-title"
@@ -55,7 +55,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24, ease: ORGANIC_EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#02040a]/80 backdrop-blur-md"
+            className="fixed inset-0 bg-[#02040a]/82 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -64,7 +64,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.975 }}
             transition={{ duration: 0.3, ease: ORGANIC_EASE }}
-            className="relative z-10 max-h-[90dvh] w-[min(46rem,100%)] overflow-y-auto rounded-lg border border-[var(--border-starlight)] bg-[#080f24]/95 p-6 text-[#f8fafc] shadow-[0_32px_80px_-20px_rgba(4,7,18,0.95)] backdrop-blur-xl sm:p-8"
+            className="relative z-10 max-h-[92dvh] w-[min(46rem,100%)] overflow-y-auto rounded-lg border border-[var(--border-starlight)] bg-[#080f24]/96 p-4 text-[#f8fafc] shadow-[0_32px_80px_-20px_rgba(4,7,18,0.95)] sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[var(--border-celestial)] pb-5">
               <div>
@@ -96,7 +96,8 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
                 <img
                   src={project.image}
                   alt={project.imageAlt}
-                  className="aspect-[16/10] w-full object-cover"
+                  decoding="async"
+                  className="max-h-[48vh] w-full object-contain"
                 />
               </div>
 

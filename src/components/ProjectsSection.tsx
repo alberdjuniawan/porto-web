@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
 import { ArrowUpRight, LayoutGrid, List } from 'lucide-react';
 import type { ProjectCategory, ProjectItem } from '../data/projects';
-import { handleSpotlightMove, usePrefersReducedMotion } from '../hooks/useMotion';
+import { handleSpotlightMove, useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 import {
   CardStarBurst,
   ConstellationDivider,
@@ -33,6 +33,7 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [hoveredIndexProject, setHoveredIndexProject] = useState<ProjectItem | null>(null);
   const reduced = usePrefersReducedMotion();
+  const canHover = useCanHover();
 
   const listRef = useRef<HTMLDivElement>(null);
   const cursorX = useMotionValue(-200);
@@ -56,21 +57,21 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
   return (
     <section
       id="work"
-      className="relative bg-gradient-to-b from-transparent via-[#050a18]/44 to-[#050a18]/64 px-4 py-20 sm:px-6 sm:py-28"
+      className="relative scroll-mt-20 bg-gradient-to-b from-transparent via-[#050a18]/44 to-[#050a18]/64 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        <EditorialReveal className="flex flex-col gap-6 pb-4 md:flex-row md:items-end md:justify-between">
+        <EditorialReveal className="flex flex-col gap-5 pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_16px_rgba(4,7,18,0.85)]">
               <WaveText text="Selected Work" />
             </h2>
-            <p className="mt-2 text-base text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)]">
+            <p className="mt-2 text-sm text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)] sm:text-base">
               Experiments, production backends, and AI pipelines I have built.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end sm:gap-6">
-            <div role="group" aria-label="Filter projects by category" className="flex flex-wrap items-center gap-5 sm:gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end sm:gap-6">
+            <div role="group" aria-label="Filter projects by category" className="flex flex-wrap items-center gap-3.5 sm:gap-6">
               {FILTER_OPTIONS.map((option) => {
                 const active = filter === option.value;
                 return (
@@ -79,7 +80,7 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFilter(option.value)}
-                    className={`relative pb-2 text-sm font-medium transition-colors ${
+                    className={`relative min-h-9 pb-1.5 text-sm font-medium transition-colors ${
                       active ? 'text-[#f4e3a4]' : 'text-[#94a3b8] hover:text-[#f8fafc]'
                     }`}
                   >
@@ -150,24 +151,24 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
             >
               {visibleProjects.map((project) => {
                 const isDimmed =
-                  hoveredIndexProject !== null && hoveredIndexProject.id !== project.id;
+                  canHover && hoveredIndexProject !== null && hoveredIndexProject.id !== project.id;
                 return (
                   <button
                     key={project.id}
                     type="button"
                     onClick={() => onInspectProject(project)}
-                    onPointerEnter={(e) => handleIndexMouseEnter(project, e)}
+                    onPointerEnter={canHover ? (e) => handleIndexMouseEnter(project, e) : undefined}
                     style={{ opacity: isDimmed ? 0.3 : 1 }}
-                    className="group flex w-full flex-col gap-2 py-8 text-left transition-opacity duration-300 md:flex-row md:items-center md:justify-between"
+                    className="group flex w-full flex-col gap-2 py-5 text-left transition-opacity duration-300 md:flex-row md:items-center md:justify-between sm:py-8"
                   >
-                    <div className="flex items-baseline gap-5">
+                    <div className="flex items-baseline gap-4 sm:gap-5">
                       <span className="font-mono text-xs text-[#f4e3a4]/75">{project.index}</span>
-                      <h3 className="text-2xl font-semibold tracking-tight text-[#f8fafc] transition-all duration-300 ease-out group-hover:translate-x-3 group-hover:text-[#f4e3a4] sm:text-4xl">
+                      <h3 className="text-xl font-semibold tracking-tight text-[#f8fafc] transition-all duration-300 ease-out sm:text-3xl lg:text-4xl md:group-hover:translate-x-3 group-hover:text-[#f4e3a4]">
                         {project.name}
                       </h3>
                     </div>
 
-                    <div className="flex items-center gap-6 pl-9 text-sm text-[#cbd5e1] md:pl-0">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-8 text-xs text-[#cbd5e1] sm:gap-6 sm:text-sm md:pl-0">
                       <span className="transition-colors group-hover:text-[#f8fafc]">
                         {project.categoryLabel}
                       </span>
@@ -182,7 +183,7 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
               })}
 
               <AnimatePresence>
-                {hoveredIndexProject && !reduced && (
+                {hoveredIndexProject && !reduced && canHover && (
                   <motion.div
                     key="cursor-preview"
                     aria-hidden="true"
@@ -209,32 +210,34 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
             </motion.div>
           ) : (
             <motion.div
-              key="grid-view"
-              layout
-              onMouseLeave={() => setHoveredCardId(null)}
-              className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-12"
+              key={`grid-view-${filter}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onMouseLeave={() => canHover && setHoveredCardId(null)}
+              className="mt-8 grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 lg:grid-cols-12 sm:mt-10 sm:gap-x-8 sm:gap-y-10"
             >
-              <AnimatePresence mode="popLayout">
-                {visibleProjects.map((project, idx) => {
-                  const gridSpan =
-                    filter === 'all'
-                      ? `md:col-span-1 ${project.spanClass}`
-                      : 'md:col-span-1 lg:col-span-6';
+              {visibleProjects.map((project, idx) => {
+                const gridSpan =
+                  filter === 'all'
+                    ? `md:col-span-1 ${project.spanClass}`
+                    : 'md:col-span-1 lg:col-span-6';
 
-                  return (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      gridSpan={gridSpan}
-                      delay={Math.min(idx * 0.06, 0.28)}
-                      variant={idx}
-                      isDimmed={hoveredCardId !== null && hoveredCardId !== project.id}
-                      onHoverChange={(hovering) => setHoveredCardId(hovering ? project.id : null)}
-                      onInspect={onInspectProject}
-                    />
-                  );
-                })}
-              </AnimatePresence>
+                return (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    gridSpan={gridSpan}
+                    delay={canHover ? Math.min(idx * 0.05, 0.24) : 0}
+                    variant={idx}
+                    canHover={canHover}
+                    isDimmed={canHover && hoveredCardId !== null && hoveredCardId !== project.id}
+                    onHoverChange={(hovering) => canHover && setHoveredCardId(hovering ? project.id : null)}
+                    onInspect={onInspectProject}
+                  />
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>
@@ -248,6 +251,7 @@ interface ProjectCardProps {
   gridSpan: string;
   delay: number;
   variant: number;
+  canHover: boolean;
   isDimmed: boolean;
   onHoverChange: (hovering: boolean) => void;
   onInspect: (project: ProjectItem) => void;
@@ -258,6 +262,7 @@ function ProjectCard({
   gridSpan,
   delay,
   variant,
+  canHover,
   isDimmed,
   onHoverChange,
   onInspect,
@@ -266,29 +271,35 @@ function ProjectCard({
 
   return (
     <motion.div
-      layout="position"
-      initial={{ opacity: 0, y: 24 }}
+      initial={canHover ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
       viewport={VIEWPORT_CONFIG}
-      transition={{ duration: 0.55, delay, ease: ORGANIC_EASE }}
+      transition={{ duration: canHover ? 0.5 : 0, delay, ease: ORGANIC_EASE }}
       style={{ opacity: isDimmed ? 0.72 : 1 }}
       className={`${gridSpan} relative transition-opacity duration-350 ${cardHovered ? 'z-20' : 'z-0'}`}
     >
-      {/* Natural stardust dispersion emerging from BEHIND the card */}
-      <CardStarBurst active={cardHovered} variant={variant} />
+      {/* Natural stardust dispersion emerging from BEHIND the card (desktop only) */}
+      {canHover && <CardStarBurst active={cardHovered} variant={variant} />}
 
       <article
-        onPointerMove={handleSpotlightMove}
-        onMouseEnter={() => {
-          setCardHovered(true);
-          onHoverChange(true);
-        }}
-        onMouseLeave={() => {
-          setCardHovered(false);
-          onHoverChange(false);
-        }}
-        className="celestial-card starlight-surface magical-border-rim group relative z-10 flex h-full flex-col justify-between p-4 hover:-translate-y-1 hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)] sm:p-5"
+        onPointerMove={canHover ? handleSpotlightMove : undefined}
+        onMouseEnter={
+          canHover
+            ? () => {
+                setCardHovered(true);
+                onHoverChange(true);
+              }
+            : undefined
+        }
+        onMouseLeave={
+          canHover
+            ? () => {
+                setCardHovered(false);
+                onHoverChange(false);
+              }
+            : undefined
+        }
+        className="celestial-card starlight-surface magical-border-rim group relative z-10 flex h-full flex-col justify-between p-3.5 sm:p-5 md:hover:-translate-y-1 md:hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)]"
       >
           <div className="relative z-10">
             {/* Simple clickable image showcase */}
@@ -309,16 +320,17 @@ function ProjectCard({
                 src={project.image}
                 alt={project.imageAlt}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
 
             {/* Clean simple card info */}
-            <div className="mt-4 flex items-baseline justify-between gap-4">
+            <div className="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 sm:mt-4">
               <button
                 type="button"
                 onClick={() => onInspect(project)}
-                className="text-left text-lg font-bold tracking-tight text-[#f8fafc] transition-colors duration-300 group-hover:text-[#f4e3a4] sm:text-xl"
+                className="text-left text-base font-bold tracking-tight text-[#f8fafc] transition-colors duration-300 group-hover:text-[#f4e3a4] sm:text-xl"
               >
                 <WaveText text={project.name} liftPx={3} />
               </button>
@@ -327,16 +339,16 @@ function ProjectCard({
               </span>
             </div>
 
-            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#cbd5e1]">
+            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#cbd5e1] sm:text-sm">
               {project.summary}
             </p>
           </div>
 
-          <div className="relative z-10 mt-4 flex items-center justify-between gap-4 border-t border-[var(--border-celestial)] pt-3.5 text-xs">
+          <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-celestial)] pt-3 text-xs sm:mt-4 sm:pt-3.5">
             <button
               type="button"
               onClick={() => onInspect(project)}
-              className="hover-underline-wipe inline-flex min-h-9 items-center gap-1 font-medium text-[#e2e8f0] hover:text-[#f4e3a4]"
+              className="hover-underline-wipe inline-flex min-h-10 items-center gap-1 font-medium text-[#e2e8f0] hover:text-[#f4e3a4]"
             >
               <span>Details</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -348,7 +360,7 @@ function ProjectCard({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover-underline-wipe inline-flex min-h-9 items-center gap-1 font-medium text-[#7eb3f7] hover:text-[#f4e3a4]"
+                  className="hover-underline-wipe inline-flex min-h-10 items-center gap-1 font-medium text-[#7eb3f7] hover:text-[#f4e3a4]"
                 >
                   <span>Live</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -358,7 +370,7 @@ function ProjectCard({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hover-underline-wipe inline-flex min-h-9 items-center gap-1 font-medium text-[#cbd5e1] hover:text-[#f4e3a4]"
+                className="hover-underline-wipe inline-flex min-h-10 items-center gap-1 font-medium text-[#cbd5e1] hover:text-[#f4e3a4]"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
