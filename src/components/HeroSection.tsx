@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
 import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
-import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
+import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, TiltFrame, WaveText } from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
   { label: 'LLMOps', accent: 'cream' },
@@ -148,17 +148,28 @@ export function HeroSection({ profile }: HeroSectionProps) {
           className="relative mx-auto flex w-64 items-center justify-center sm:w-72 md:mx-0 md:ml-auto md:w-full md:max-w-[330px] lg:max-w-[385px] xl:max-w-[435px] 2xl:max-w-[470px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
-          <div className="relative z-10 w-full bg-[#050a18] shadow-[0_24px_52px_-12px_rgba(2,5,14,0.94)] transition-[transform,box-shadow] duration-300 md:hover:-translate-y-1 md:hover:shadow-[0_30px_64px_-10px_rgba(2,5,14,0.96),0_0_32px_-8px_rgba(244,227,164,0.28)]">
-            <img
-              src="/images/alberd-framed.webp"
-              alt={profile.displayName}
-              width={947}
-              height={923}
-              fetchPriority="high"
-              decoding="async"
-              className="block h-auto w-full select-none opacity-100"
+          <TiltFrame maxDeg={6} preserve3d className="relative z-10 aspect-[947/923] w-full">
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 bg-[#050a18] transition-shadow duration-300 [transform:translateZ(-1px)] ${
+                portraitHovered
+                  ? 'shadow-[0_32px_68px_-12px_rgba(2,5,14,0.96),0_0_32px_-8px_rgba(244,227,164,0.28)]'
+                  : 'shadow-[0_24px_52px_-12px_rgba(2,5,14,0.94)]'
+              }`}
             />
-          </div>
+            {/* Direct child of preserve-3d at 2x size scaled 0.5 so Chromium never flattens to 1x blur */}
+            <div className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left bg-[#050a18] [transform:scale(0.5)]">
+              <img
+                src="/images/alberd-framed.webp"
+                alt={profile.displayName}
+                width={947}
+                height={923}
+                fetchPriority="high"
+                decoding="async"
+                className="block h-full w-full select-none opacity-100"
+              />
+            </div>
+          </TiltFrame>
         </motion.div>
       </div>
 

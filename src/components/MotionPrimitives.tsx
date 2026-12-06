@@ -169,10 +169,11 @@ interface TiltFrameProps {
   children: ReactNode;
   className?: string;
   maxDeg?: number;
+  preserve3d?: boolean;
 }
 
 /** Smooth spring-driven 3D tilt wrapper for cards (desktop fine pointer only). */
-export function TiltFrame({ children, className, maxDeg = 4 }: TiltFrameProps) {
+export function TiltFrame({ children, className, maxDeg = 4, preserve3d = false }: TiltFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const canHover = useCanHover();
@@ -210,8 +211,16 @@ export function TiltFrame({ children, className, maxDeg = 4 }: TiltFrameProps) {
         ref={ref}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
-        style={reduced ? undefined : { rotateX, rotateY }}
-        className="h-full w-full"
+        style={
+          reduced
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                ...(preserve3d ? { transformStyle: 'preserve-3d' as const } : {}),
+              }
+        }
+        className="relative h-full w-full"
       >
         {children}
       </motion.div>
