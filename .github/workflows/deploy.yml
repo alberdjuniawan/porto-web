@@ -59,9 +59,19 @@ jobs:
             sudo -n systemctl restart porto-contact.service
           fi
 
+          for _ in 1 2 3 4 5; do
+            if curl -sf http://127.0.0.1:8787/api/health >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
       - name: Verify live HTTP response
         run: |
-          curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/ | grep -q "Alberd Juniawan"
-          curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/api/health | grep -qE '"ok":[[:space:]]*true'
+          HTML="$(curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/)"
+          printf '%s' "$HTML" | grep -q "Alberd Juniawan"
+          HEALTH="$(curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/api/health)"
+          printf '%s\n' "$HEALTH"
+          printf '%s' "$HEALTH" | grep -qE '"ok":[[:space:]]*true'
           echo "Local Nginx check passed for alberdjuniawan.bccdev.id"
           curl -sfI https://alberdjuniawan.bccdev.id | head -n 5 || true
