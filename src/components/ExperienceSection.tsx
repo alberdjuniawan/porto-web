@@ -57,7 +57,7 @@ export function ExperienceSection({ experiences, profile }: ExperienceSectionPro
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="group flex w-full flex-col gap-2.5 px-4 py-4 text-left md:flex-row md:items-center md:justify-between md:gap-4 sm:px-6 sm:py-5"
+                  className="group flex w-full touch-manipulation flex-col gap-2.5 px-4 py-4 text-left md:flex-row md:items-center md:justify-between md:gap-4 sm:px-6 sm:py-5"
                 >
                   <div className="flex items-start gap-3 sm:gap-3.5">
                     <span
@@ -87,30 +87,24 @@ export function ExperienceSection({ experiences, profile }: ExperienceSectionPro
                   </div>
                 </button>
 
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="border-t border-[var(--border-celestial)] px-4 pb-5 pt-3.5 sm:px-6 sm:pb-6 sm:pl-11 sm:pt-4">
-                      {item.summary ? (
-                        <p className="mb-3 max-w-2xl text-xs text-[#e2e8f0] sm:text-sm">{item.summary}</p>
-                      ) : null}
-                      <ul className="max-w-3xl space-y-2 text-xs leading-relaxed text-[#cbd5e1] sm:text-sm">
-                        {item.highlights.map((line) => (
-                          <li key={line} className="flex items-start gap-2.5">
-                            <span
-                              aria-hidden="true"
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 rounded-[2px] bg-[#f4e3a4] sm:mt-2"
-                            />
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                {isOpen && (
+                  <div className="accordion-reveal border-t border-[var(--border-celestial)] px-4 pb-5 pt-3.5 sm:px-6 sm:pb-6 sm:pl-11 sm:pt-4">
+                    {item.summary ? (
+                      <p className="mb-3 max-w-2xl text-xs text-[#e2e8f0] sm:text-sm">{item.summary}</p>
+                    ) : null}
+                    <ul className="max-w-3xl space-y-2 text-xs leading-relaxed text-[#cbd5e1] sm:text-sm">
+                      {item.highlights.map((line) => (
+                        <li key={line} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 rounded-[2px] bg-[#f4e3a4] sm:mt-2"
+                          />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
+                )}
               </div>
             );
           })}

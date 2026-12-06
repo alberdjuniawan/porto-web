@@ -30,12 +30,13 @@
     background-color: var(--night-void);
     color: var(--text-moonlight);
     scroll-padding-top: 6rem;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--night-void);
     color: var(--text-moonlight);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -63,7 +64,7 @@
 }
 
 .fluid-h1 {
-  font-size: clamp(1.85rem, 1.2rem + 3.6vw, 4.75rem);
+  font-size: clamp(1.85rem, 1.15rem + 2.8vw, 3.85rem);
   line-height: 1.07;
   letter-spacing: -0.025em;
 }
@@ -286,6 +287,19 @@
   .group:hover .brush-sheen::after {
     transform: translate3d(120%, 0, 0);
   }
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.accordion-reveal {
+  animation: accordionReveal 150ms var(--ease-silk);
 }
 
 /* Flowing golden underline on links */
