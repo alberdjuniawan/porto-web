@@ -29,11 +29,19 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<FilterValue>('all');
+  const [hasFiltered, setHasFiltered] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [hoveredIndexProject, setHoveredIndexProject] = useState<ProjectItem | null>(null);
   const reduced = usePrefersReducedMotion();
   const canHover = useCanHover();
+
+  const handleFilterChange = (nextFilter: FilterValue) => {
+    setHasFiltered(true);
+    setHoveredCardId(null);
+    setHoveredIndexProject(null);
+    setFilter(nextFilter);
+  };
 
   const listRef = useRef<HTMLDivElement>(null);
   const cursorX = useMotionValue(-200);
@@ -79,7 +87,7 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
                     key={option.value}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setFilter(option.value)}
+                    onClick={() => handleFilterChange(option.value)}
                     className={`relative min-h-9 pb-1.5 text-sm font-medium transition-colors ${
                       active ? 'text-[#f4e3a4]' : 'text-[#94a3b8] hover:text-[#f8fafc]'
                     }`}
@@ -210,11 +218,11 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
             </motion.div>
           ) : (
             <motion.div
-              key={`grid-view-${filter}`}
+              key="grid-view"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.2 }}
               onMouseLeave={() => canHover && setHoveredCardId(null)}
               className="mt-8 grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 lg:grid-cols-12 sm:mt-10 sm:gap-x-8 sm:gap-y-10"
             >
@@ -229,9 +237,10 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
                     key={project.id}
                     project={project}
                     gridSpan={gridSpan}
-                    delay={canHover ? Math.min(idx * 0.05, 0.24) : 0}
+                    delay={canHover && !hasFiltered ? Math.min(idx * 0.05, 0.24) : 0}
                     variant={idx}
                     canHover={canHover}
+                    hasFiltered={hasFiltered}
                     isDimmed={canHover && hoveredCardId !== null && hoveredCardId !== project.id}
                     onHoverChange={(hovering) => canHover && setHoveredCardId(hovering ? project.id : null)}
                     onInspect={onInspectProject}
@@ -252,6 +261,7 @@ interface ProjectCardProps {
   delay: number;
   variant: number;
   canHover: boolean;
+  hasFiltered: boolean;
   isDimmed: boolean;
   onHoverChange: (hovering: boolean) => void;
   onInspect: (project: ProjectItem) => void;
@@ -263,6 +273,7 @@ function ProjectCard({
   delay,
   variant,
   canHover,
+  hasFiltered,
   isDimmed,
   onHoverChange,
   onInspect,
@@ -271,12 +282,12 @@ function ProjectCard({
 
   return (
     <motion.div
-      initial={canHover ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={canHover ? { opacity: 0, y: hasFiltered ? 10 : 18 } : false}
+      animate={hasFiltered ? { opacity: 1, y: 0 } : undefined}
+      whileInView={hasFiltered ? undefined : { opacity: 1, y: 0 }}
       viewport={VIEWPORT_CONFIG}
-      transition={{ duration: canHover ? 0.5 : 0, delay, ease: ORGANIC_EASE }}
-      style={{ opacity: isDimmed ? 0.72 : 1 }}
-      className={`${gridSpan} relative transition-opacity duration-350 ${cardHovered ? 'z-20' : 'z-0'}`}
+      transition={{ duration: canHover ? (hasFiltered ? 0.24 : 0.5) : 0, delay, ease: ORGANIC_EASE }}
+      className={`${gridSpan} relative ${cardHovered ? 'z-20' : 'z-0'}`}
     >
       {/* Natural stardust dispersion emerging from BEHIND the card (desktop only) */}
       {canHover && <CardStarBurst active={cardHovered} variant={variant} />}
@@ -299,7 +310,8 @@ function ProjectCard({
               }
             : undefined
         }
-        className="celestial-card starlight-surface magical-border-rim group relative z-10 flex h-full flex-col justify-between p-3.5 sm:p-5 md:hover:-translate-y-1 md:hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)]"
+        style={{ opacity: isDimmed ? 0.72 : 1 }}
+        className="celestial-card starlight-surface magical-border-rim group relative z-10 flex h-full flex-col justify-between p-3.5 transition-opacity duration-300 sm:p-5 md:hover:-translate-y-1 md:hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)]"
       >
           <div className="relative z-10">
             {/* Simple clickable image showcase */}
@@ -319,7 +331,7 @@ function ProjectCard({
               <img
                 src={project.image}
                 alt={project.imageAlt}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="h-full w-full object-cover"
               />

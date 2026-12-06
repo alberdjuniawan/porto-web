@@ -196,6 +196,7 @@
   background: rgba(7, 14, 35, 0.92);
   transition:
     transform 280ms var(--ease-silk),
+    opacity 280ms var(--ease-silk),
     border-color 300ms var(--ease-silk),
     box-shadow 300ms var(--ease-silk);
 }
