@@ -148,14 +148,14 @@ export function HeroSection({ profile }: HeroSectionProps) {
           transition={{ duration: canHover ? 0.65 : 0, delay: canHover ? 0.16 : 0, ease: ORGANIC_EASE }}
           onMouseEnter={canHover ? () => setPortraitHovered(true) : undefined}
           onMouseLeave={canHover ? () => setPortraitHovered(false) : undefined}
-          className="relative mx-auto flex w-44 items-center justify-center sm:w-48 md:mx-0 md:ml-auto md:w-full md:max-w-[235px] lg:max-w-[265px]"
+          className="relative mx-auto flex w-56 items-center justify-center sm:w-64 md:mx-0 md:ml-auto md:w-full md:max-w-[290px] lg:max-w-[335px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
           <img
             src="/images/alberd-portrait.png"
             alt={profile.displayName}
-            width={500}
-            height={670}
+            width={720}
+            height={1140}
             fetchPriority="high"
             decoding="async"
             className="relative z-10 h-auto w-full select-none object-contain"
