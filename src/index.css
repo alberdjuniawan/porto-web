@@ -64,7 +64,7 @@
 }
 
 .fluid-h1 {
-  font-size: clamp(1.85rem, 1.15rem + 2.8vw, 3.85rem);
+  font-size: clamp(1.92rem, 1.15rem + 2.95vw, 4rem);
   line-height: 1.07;
   letter-spacing: -0.025em;
 }

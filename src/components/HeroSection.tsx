@@ -1,9 +1,9 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
 import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
-import { MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
+import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
   { label: 'LLMOps', accent: 'cream' },
@@ -39,6 +39,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ profile }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const [portraitHovered, setPortraitHovered] = useState(false);
   const reduced = usePrefersReducedMotion();
   const canHover = useCanHover();
   const enableParallax = canHover && !reduced;
@@ -55,7 +56,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
     <section
       ref={heroRef}
       id="top"
-      className="relative overflow-hidden px-4 pb-10 pt-24 sm:px-6 sm:pb-16 sm:pt-32 lg:pt-36"
+      className="relative overflow-hidden px-4 pb-8 pt-24 sm:px-6 sm:pb-14 sm:pt-28 lg:pt-30"
     >
       <div
         aria-hidden="true"
@@ -64,7 +65,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
       <motion.div
         style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}
-        className="relative mx-auto grid max-w-6xl items-end gap-8 md:grid-cols-[1.32fr_0.68fr] lg:gap-10"
+        className="relative mx-auto grid max-w-[76rem] items-end gap-8 md:grid-cols-[1.28fr_0.72fr] lg:gap-10"
       >
         <div>
           <motion.p
@@ -78,7 +79,10 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
           <h1 className="fluid-h1 mt-4 font-bold text-[#f8fafc] drop-shadow-[0_4px_24px_rgba(4,7,18,0.85)] sm:mt-5">
             <MaskedLine delay={0.06}>
-              <WaveText text="Exploring how systems work," />
+              <WaveText text="Exploring how" />{' '}
+              <span className="inline-block whitespace-nowrap">
+                <WaveText text="systems work," />
+              </span>
             </MaskedLine>
             <MaskedLine delay={0.14}>
               <WaveText text="building" />{' '}
@@ -142,20 +146,25 @@ export function HeroSection({ profile }: HeroSectionProps) {
           initial={canHover ? { opacity: 0, y: 18 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: canHover ? 0.7 : 0, delay: canHover ? 0.18 : 0, ease: ORGANIC_EASE }}
-          className="relative mx-auto flex w-48 items-end justify-center sm:w-56 md:mx-0 md:ml-auto md:w-full md:max-w-[290px] lg:max-w-[330px]"
+          onMouseEnter={canHover ? () => setPortraitHovered(true) : undefined}
+          onMouseLeave={canHover ? () => setPortraitHovered(false) : undefined}
+          className="group relative mx-auto flex w-64 items-end justify-center sm:w-72 md:mx-0 md:ml-auto md:w-full md:max-w-[320px] lg:max-w-[365px]"
         >
+          {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-2 bottom-4 top-8 rounded-full bg-[radial-gradient(ellipse_at_50%_45%,rgba(244,227,164,0.22),rgba(126,179,247,0.14)_52%,transparent_76%)] blur-xl"
+            className={`pointer-events-none absolute inset-x-0 bottom-8 top-10 rounded-full bg-[radial-gradient(ellipse_at_50%_42%,rgba(244,227,164,0.28),rgba(90,149,232,0.18)_52%,transparent_76%)] blur-2xl transition-all duration-500 ${
+              portraitHovered ? 'scale-105 opacity-100' : 'scale-95 opacity-60'
+            }`}
           />
           <img
             src="/images/alberd-portrait.png"
             alt={profile.displayName}
-            width={342}
-            height={574}
+            width={666}
+            height={1256}
             fetchPriority="high"
             decoding="async"
-            className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(5,10,24,0.65)] [mask-image:linear-gradient(to_bottom,black_58%,rgba(0,0,0,0.88)_78%,transparent_99%)]"
+            className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(5,10,24,0.68)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:-translate-y-1.5 md:group-hover:scale-[1.02] md:group-hover:brightness-110"
           />
         </motion.div>
       </motion.div>
