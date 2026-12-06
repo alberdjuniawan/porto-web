@@ -9,13 +9,7 @@ interface ExperienceSectionProps {
 }
 
 export function ExperienceSection({ experiences, profile }: ExperienceSectionProps) {
-  const defaultRole =
-    experiences.find(
-      (item) =>
-        item.id === 'filkom-cn-ta' ||
-        item.role.toLowerCase().includes('computer networks teaching assistant'),
-    ) ?? experiences[0];
-  const [openId, setOpenId] = useState<string | null>(defaultRole?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <section
