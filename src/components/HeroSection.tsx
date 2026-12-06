@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
-import { handleSpotlightMove, useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
+import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 import {
   CardStarBurst,
   MaskedLine,
@@ -159,20 +159,15 @@ export function HeroSection({ profile }: HeroSectionProps) {
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
           <TiltFrame maxDeg={6} className="relative z-10 w-full">
-            <div
-              onPointerMove={canHover ? handleSpotlightMove : undefined}
-              className="starlight-surface relative w-full"
-            >
-              <img
-                src="/images/alberd-framed.webp"
-                alt={profile.displayName}
-                width={947}
-                height={923}
-                fetchPriority="high"
-                decoding="async"
-                className="relative z-0 block h-auto w-full select-none drop-shadow-[0_26px_54px_rgba(2,5,14,0.92)] transition-[filter] duration-300 hover:drop-shadow-[0_30px_62px_rgba(244,227,164,0.24)]"
-              />
-            </div>
+            <img
+              src="/images/alberd-framed.webp"
+              alt={profile.displayName}
+              width={947}
+              height={923}
+              fetchPriority="high"
+              decoding="async"
+              className="relative z-10 block h-auto w-full select-none opacity-100 drop-shadow-[0_26px_54px_rgba(2,5,14,0.92)]"
+            />
           </TiltFrame>
         </motion.div>
       </motion.div>
