@@ -117,11 +117,15 @@ function compileShader(gl: WebGLRenderingContext, type: number, source: string):
   return shader;
 }
 
+const STARRY_LQIP_DATA_URI =
+  'data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAABQCACdASowACYAPs1Wn0unpKKhsdZsAPAZiUAVyfvwHV5m+l9gmn8DMAUs+OvtIU/+kcYX1bk+edzIvfhXZd5CFQax56I/nIe9JlAA/t1ukbMC7uvbLzMH2itbEGOt4y99oQmK/Djj0PqdpaCB2LpBHMOY3jkp50yaNr3EOgN87FI0RveVIJTJpo5P+uzNpCkUjnQaNcVhyyXrVa7/qmrTDSOWFim0F67z5tU9PYPy6GzA+WvHbBRxIimg9fNzoGpStiyQ8zqAr0lsRZakBn34eIPueUuNedl3G/5L1aZtXkQoBr/Ltnnnvk4FSxyrgi2ImyJcsYSznMlOYaqJ1SO7XysEZnU+IA0xZaa9WHuh2NPQNi3YAA==';
+
 export function StarryNightCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
   const canHover = useCanHover();
   const [fallbackActive, setFallbackActive] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
   const useLightBackdrop = fallbackActive || reduced || !canHover;
 
   useEffect(() => {
@@ -129,7 +133,11 @@ export function StarryNightCanvas() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: true });
+    const gl = canvas.getContext('webgl', {
+      alpha: false,
+      antialias: false,
+      preserveDrawingBuffer: true,
+    });
     if (!gl) {
       setFallbackActive(true);
       return;
@@ -198,16 +206,15 @@ export function StarryNightCanvas() {
     let textureReady = false;
 
     const img = new Image();
-    img.src = '/images/starry-night.jpg';
+    img.src = '/images/starry-night.webp';
     img.onload = () => {
-      texW = img.naturalWidth || 2048;
-      texH = img.naturalHeight || 1622;
+      texW = img.naturalWidth || 1440;
+      texH = img.naturalHeight || 1140;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       textureReady = true;
-      if (reduced) {
-        draw(0, 0.016);
-      }
+      draw(0, 0.016);
+      setCanvasReady(true);
     };
     img.onerror = () => {
       setFallbackActive(true);
@@ -217,9 +224,13 @@ export function StarryNightCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.floor(window.innerWidth * dpr);
       const h = Math.floor(window.innerHeight * dpr);
+      if (canvas.width === w && canvas.height === h) return;
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
+      if (textureReady) {
+        draw(0, 0.016);
+      }
     };
     resize();
 
@@ -300,11 +311,21 @@ export function StarryNightCanvas() {
 
   if (useLightBackdrop) {
     return (
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050a18]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -bottom-24 -top-24 inset-x-0 z-0 h-[calc(100lvh+12rem)] overflow-hidden bg-[#050a18] [transform:translate3d(0,0,0)]"
+      >
         <img
-          src="/images/starry-night.jpg"
+          src={STARRY_LQIP_DATA_URI}
           alt=""
-          className="h-full w-full object-cover object-top opacity-60"
+          className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-60 blur-xl"
+        />
+        <img
+          src="/images/starry-night.webp"
+          alt=""
+          decoding="sync"
+          fetchPriority="high"
+          className="relative h-full w-full object-cover object-top opacity-60"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#050a18]/32 via-[#050a18]/72 to-[#050a18]/36" />
       </div>
@@ -312,10 +333,21 @@ export function StarryNightCanvas() {
   }
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-    />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050a18]">
+      {!canvasReady && (
+        <div className="absolute inset-0">
+          <img
+            src={STARRY_LQIP_DATA_URI}
+            alt=""
+            className="h-full w-full scale-105 object-cover opacity-70 blur-2xl"
+          />
+          <div className="absolute inset-0 bg-[#050a18]/45" />
+        </div>
+      )}
+      <canvas
+        ref={canvasRef}
+        className={`h-full w-full transition-opacity duration-300 ${canvasReady ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </div>
   );
 }
