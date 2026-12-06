@@ -65,7 +65,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
       <motion.div
         style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}
-        className="relative mx-auto grid max-w-[76rem] items-end gap-8 md:grid-cols-[1.28fr_0.72fr] lg:gap-10"
+        className="relative mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.35fr_0.65fr] lg:gap-10"
       >
         <div>
           <motion.p
@@ -143,28 +143,22 @@ export function HeroSection({ profile }: HeroSectionProps) {
         </div>
 
         <motion.div
-          initial={canHover ? { opacity: 0, y: 18 } : false}
+          initial={canHover ? { opacity: 0, y: 14 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: canHover ? 0.7 : 0, delay: canHover ? 0.18 : 0, ease: ORGANIC_EASE }}
+          transition={{ duration: canHover ? 0.65 : 0, delay: canHover ? 0.16 : 0, ease: ORGANIC_EASE }}
           onMouseEnter={canHover ? () => setPortraitHovered(true) : undefined}
           onMouseLeave={canHover ? () => setPortraitHovered(false) : undefined}
-          className="group relative mx-auto flex w-64 items-end justify-center sm:w-72 md:mx-0 md:ml-auto md:w-full md:max-w-[320px] lg:max-w-[365px]"
+          className="relative mx-auto flex w-44 items-center justify-center sm:w-48 md:mx-0 md:ml-auto md:w-full md:max-w-[235px] lg:max-w-[265px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 bottom-8 top-10 rounded-full bg-[radial-gradient(ellipse_at_50%_42%,rgba(244,227,164,0.28),rgba(90,149,232,0.18)_52%,transparent_76%)] blur-2xl transition-all duration-500 ${
-              portraitHovered ? 'scale-105 opacity-100' : 'scale-95 opacity-60'
-            }`}
-          />
           <img
             src="/images/alberd-portrait.png"
             alt={profile.displayName}
-            width={666}
-            height={1256}
+            width={500}
+            height={670}
             fetchPriority="high"
             decoding="async"
-            className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(5,10,24,0.68)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:-translate-y-1.5 md:group-hover:scale-[1.02] md:group-hover:brightness-110"
+            className="relative z-10 h-auto w-full select-none object-contain"
           />
         </motion.div>
       </motion.div>
