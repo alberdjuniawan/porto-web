@@ -49,8 +49,19 @@ jobs:
           rsync -a --delete "$STAGE_DIR"/ "$WEB_ROOT"/
           rm -rf "$STAGE_DIR"
 
+      - name: Sync contact relay service
+        run: |
+          if [ ! -d /opt/porto-contact ]; then
+            sudo -n install -d -o "$USER" -g "$USER" -m 0755 /opt/porto-contact
+          fi
+          install -m 0755 server/contact_server.py /opt/porto-contact/contact_server.py
+          if systemctl list-unit-files porto-contact.service >/dev/null 2>&1; then
+            sudo -n systemctl restart porto-contact.service
+          fi
+
       - name: Verify live HTTP response
         run: |
           curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/ | grep -q "Alberd Juniawan"
+          curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/api/health | grep -qE '"ok":[[:space:]]*true'
           echo "Local Nginx check passed for alberdjuniawan.bccdev.id"
           curl -sfI https://alberdjuniawan.bccdev.id | head -n 5 || true
