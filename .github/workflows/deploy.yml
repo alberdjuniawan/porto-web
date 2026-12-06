@@ -1,0 +1,62 @@
+name: Deploy Portfolio Production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-porto-web
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy to beto
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node 22 runtime
+        run: |
+          if [ -d "$HOME/.nvm/versions/node/v22.22.2/bin" ]; then
+            echo "$HOME/.nvm/versions/node/v22.22.2/bin" >> "$GITHUB_PATH"
+          elif [ -d "$HOME/.nvm/versions/node" ]; then
+            LATEST_NODE="$(ls -1d "$HOME"/.nvm/versions/node/v2[02]* 2>/dev/null | sort -V | tail -n 1)"
+            if [ -n "$LATEST_NODE" ]; then
+              echo "$LATEST_NODE/bin" >> "$GITHUB_PATH"
+            fi
+          fi
+
+      - name: Install dependencies and build production bundle
+        run: |
+          node -v
+          npm ci
+          npm run build
+
+      - name: Sync build artifacts to Nginx web root
+        run: |
+          WEB_ROOT="/var/www/porto-web"
+          STAGE_DIR="/var/www/porto-web.next"
+
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR"
+          cp -r dist/. "$STAGE_DIR"/
+          chmod -R a+rX "$STAGE_DIR"
+
+          if command -v rsync >/dev/null 2>&1; then
+            rsync -a --delete "$STAGE_DIR"/ "$WEB_ROOT"/
+            rm -rf "$STAGE_DIR"
+          else
+            rm -rf "$WEB_ROOT"/*
+            mv "$STAGE_DIR"/* "$WEB_ROOT"/
+            rmdir "$STAGE_DIR"
+          fi
+
+      - name: Verify live HTTP response
+        run: |
+          curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/ >/dev/null
+          echo "Local Nginx check passed for alberdjuniawan.bccdev.id"
+          curl -sfI https://alberdjuniawan.bccdev.id | head -n 5 || true
