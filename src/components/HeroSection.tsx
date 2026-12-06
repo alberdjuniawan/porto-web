@@ -2,8 +2,15 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
-import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
-import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
+import { handleSpotlightMove, useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
+import {
+  CardStarBurst,
+  MaskedLine,
+  ORGANIC_EASE,
+  SparkStar,
+  TiltFrame,
+  WaveText,
+} from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
   { label: 'LLMOps', accent: 'cream' },
@@ -151,15 +158,22 @@ export function HeroSection({ profile }: HeroSectionProps) {
           className="relative mx-auto flex w-64 items-center justify-center sm:w-72 md:mx-0 md:ml-auto md:w-full md:max-w-[330px] lg:max-w-[385px] xl:max-w-[435px] 2xl:max-w-[470px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
-          <img
-            src="/images/alberd-framed.webp"
-            alt={profile.displayName}
-            width={947}
-            height={923}
-            fetchPriority="high"
-            decoding="async"
-            className="relative z-10 block h-auto w-full select-none drop-shadow-[0_26px_54px_rgba(2,5,14,0.92)] transition-[filter] duration-300 hover:drop-shadow-[0_26px_58px_rgba(244,227,164,0.22)]"
-          />
+          <TiltFrame maxDeg={6} className="relative z-10 w-full">
+            <div
+              onPointerMove={canHover ? handleSpotlightMove : undefined}
+              className="starlight-surface relative w-full"
+            >
+              <img
+                src="/images/alberd-framed.webp"
+                alt={profile.displayName}
+                width={947}
+                height={923}
+                fetchPriority="high"
+                decoding="async"
+                className="relative z-0 block h-auto w-full select-none drop-shadow-[0_26px_54px_rgba(2,5,14,0.92)] transition-[filter] duration-300 hover:drop-shadow-[0_30px_62px_rgba(244,227,164,0.24)]"
+              />
+            </div>
+          </TiltFrame>
         </motion.div>
       </motion.div>
 
