@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { usePrefersReducedMotion } from '../hooks/useMotion';
+import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 
 const VERTEX_SHADER = `
   attribute vec2 a_position;
@@ -120,9 +120,12 @@ function compileShader(gl: WebGLRenderingContext, type: number, source: string):
 export function StarryNightCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
+  const canHover = useCanHover();
   const [fallbackActive, setFallbackActive] = useState(false);
+  const useLightBackdrop = fallbackActive || reduced || !canHover;
 
   useEffect(() => {
+    if (reduced || !canHover) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -293,17 +296,17 @@ export function StarryNightCanvas() {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, [reduced]);
+  }, [reduced, canHover]);
 
-  if (fallbackActive) {
+  if (useLightBackdrop) {
     return (
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050a18]">
         <img
           src="/images/starry-night.jpg"
           alt=""
-          className="h-full w-full object-cover object-top opacity-45"
+          className="h-full w-full object-cover object-top opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050a18]/40 via-[#050a18]/70 to-[#050a18]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050a18]/32 via-[#050a18]/72 to-[#050a18]/36" />
       </div>
     );
   }

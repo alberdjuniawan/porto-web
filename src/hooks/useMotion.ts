@@ -17,6 +17,23 @@ export function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
+export function useCanHover(): boolean {
+  const [canHover, setCanHover] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return true;
+    return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const media = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const onChange = () => setCanHover(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
+  return canHover;
+}
+
 export function useActiveSection(sectionIds: string[]): string {
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? '');
 
@@ -48,6 +65,7 @@ export function useActiveSection(sectionIds: string[]): string {
 
 /** Updates CSS custom properties directly on the hovered surface to avoid React re-renders. */
 export function handleSpotlightMove(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType && event.pointerType !== 'mouse') return;
   const target = event.currentTarget;
   const rect = target.getBoundingClientRect();
   target.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);

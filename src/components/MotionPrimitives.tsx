@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { usePrefersReducedMotion } from '../hooks/useMotion';
+import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 
 export const ORGANIC_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -73,8 +73,9 @@ export function WaveText({
   liftPx = 5,
 }: WaveTextProps) {
   const reduced = usePrefersReducedMotion();
+  const canHover = useCanHover();
 
-  if (reduced) {
+  if (reduced || !canHover || text.length > 72) {
     return <span className={className}>{text}</span>;
   }
 
@@ -170,10 +171,11 @@ interface TiltFrameProps {
   maxDeg?: number;
 }
 
-/** Smooth spring-driven 3D tilt wrapper for cards. */
+/** Smooth spring-driven 3D tilt wrapper for cards (desktop fine pointer only). */
 export function TiltFrame({ children, className, maxDeg = 4 }: TiltFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
+  const canHover = useCanHover();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
 
@@ -185,6 +187,10 @@ export function TiltFrame({ children, className, maxDeg = 4 }: TiltFrameProps) {
     stiffness: 180,
     damping: 22,
   });
+
+  if (reduced || !canHover) {
+    return <div className={className}>{children}</div>;
+  }
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduced || !ref.current) return;
@@ -292,7 +298,8 @@ export function SparkStar({ className = 'h-3.5 w-3.5' }: { className?: string })
  */
 export function CardStarBurst({ active, variant = 0 }: { active: boolean; variant?: number }) {
   const reduced = usePrefersReducedMotion();
-  if (reduced) return null;
+  const canHover = useCanHover();
+  if (reduced || !canHover) return null;
 
   const cluster = SPARK_CLUSTERS[Math.abs(variant) % SPARK_CLUSTERS.length];
 
