@@ -186,13 +186,15 @@
   transition-delay: 40ms;
 }
 
-/* Shared translucent celestial card surface */
+/* Shared celestial card surface without backdrop-filter downsampling */
 .celestial-card {
   border-radius: 0.5rem;
   border: 1px solid var(--border-celestial);
-  background: rgba(7, 14, 35, 0.88);
-  backdrop-filter: blur(12px);
-  transition: border-color 300ms var(--ease-silk), box-shadow 300ms var(--ease-silk);
+  background: rgba(7, 14, 35, 0.92);
+  transition:
+    transform 280ms var(--ease-silk),
+    border-color 300ms var(--ease-silk),
+    box-shadow 300ms var(--ease-silk);
 }
 
 .celestial-card:hover {

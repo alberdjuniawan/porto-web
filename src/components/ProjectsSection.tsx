@@ -8,7 +8,6 @@ import {
   ConstellationDivider,
   EditorialReveal,
   ORGANIC_EASE,
-  TiltFrame,
   VIEWPORT_CONFIG,
   WaveText,
 } from './MotionPrimitives';
@@ -267,7 +266,7 @@ function ProjectCard({
 
   return (
     <motion.div
-      layout
+      layout="position"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
@@ -276,22 +275,21 @@ function ProjectCard({
       style={{ opacity: isDimmed ? 0.72 : 1 }}
       className={`${gridSpan} relative transition-opacity duration-350 ${cardHovered ? 'z-20' : 'z-0'}`}
     >
-      {/* Natural stardust dispersion emerging from BEHIND the 3D tilted card */}
+      {/* Natural stardust dispersion emerging from BEHIND the card */}
       <CardStarBurst active={cardHovered} variant={variant} />
 
-      <TiltFrame maxDeg={3} className="relative z-10 h-full">
-        <article
-          onPointerMove={handleSpotlightMove}
-          onMouseEnter={() => {
-            setCardHovered(true);
-            onHoverChange(true);
-          }}
-          onMouseLeave={() => {
-            setCardHovered(false);
-            onHoverChange(false);
-          }}
-          className="celestial-card starlight-surface magical-border-rim group relative flex h-full flex-col justify-between p-4 hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)] sm:p-5"
-        >
+      <article
+        onPointerMove={handleSpotlightMove}
+        onMouseEnter={() => {
+          setCardHovered(true);
+          onHoverChange(true);
+        }}
+        onMouseLeave={() => {
+          setCardHovered(false);
+          onHoverChange(false);
+        }}
+        className="celestial-card starlight-surface magical-border-rim group relative z-10 flex h-full flex-col justify-between p-4 hover:-translate-y-1 hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)] sm:p-5"
+      >
           <div className="relative z-10">
             {/* Simple clickable image showcase */}
             <div
@@ -368,7 +366,6 @@ function ProjectCard({
             </div>
           </div>
         </article>
-      </TiltFrame>
     </motion.div>
   );
 }
