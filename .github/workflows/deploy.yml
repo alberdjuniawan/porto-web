@@ -39,24 +39,18 @@ jobs:
       - name: Sync build artifacts to Nginx web root
         run: |
           WEB_ROOT="/var/www/porto-web"
-          STAGE_DIR="/var/www/porto-web.next"
+          STAGE_DIR="${RUNNER_TEMP:-/tmp}/porto-web-stage"
 
           rm -rf "$STAGE_DIR"
           mkdir -p "$STAGE_DIR"
           cp -r dist/. "$STAGE_DIR"/
           chmod -R a+rX "$STAGE_DIR"
 
-          if command -v rsync >/dev/null 2>&1; then
-            rsync -a --delete "$STAGE_DIR"/ "$WEB_ROOT"/
-            rm -rf "$STAGE_DIR"
-          else
-            rm -rf "$WEB_ROOT"/*
-            mv "$STAGE_DIR"/* "$WEB_ROOT"/
-            rmdir "$STAGE_DIR"
-          fi
+          rsync -a --delete "$STAGE_DIR"/ "$WEB_ROOT"/
+          rm -rf "$STAGE_DIR"
 
       - name: Verify live HTTP response
         run: |
-          curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/ >/dev/null
+          curl -sf -H "Host: alberdjuniawan.bccdev.id" http://127.0.0.1/ | grep -q "Alberd Juniawan"
           echo "Local Nginx check passed for alberdjuniawan.bccdev.id"
           curl -sfI https://alberdjuniawan.bccdev.id | head -n 5 || true
