@@ -55,7 +55,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
     <section
       ref={heroRef}
       id="top"
-      className="relative overflow-hidden px-4 pb-10 pt-24 sm:px-6 sm:pb-20 sm:pt-36"
+      className="relative overflow-hidden px-4 pb-10 pt-24 sm:px-6 sm:pb-16 sm:pt-32 lg:pt-36"
     >
       <div
         aria-hidden="true"
@@ -64,83 +64,105 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
       <motion.div
         style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}
-        className="relative mx-auto max-w-6xl"
+        className="relative mx-auto grid max-w-6xl items-end gap-8 md:grid-cols-[1.32fr_0.68fr] lg:gap-10"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: ORGANIC_EASE }}
-          className="text-xs font-medium text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)] sm:text-sm"
-        >
-          <WaveText text="Alberd Juniawan · Dissecting & building real systems." />
-        </motion.p>
+        <div>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: ORGANIC_EASE }}
+            className="text-xs font-medium text-[#e2e8f0] drop-shadow-[0_2px_10px_rgba(4,7,18,0.85)] sm:text-sm"
+          >
+            <WaveText text="Alberd Juniawan · Dissecting & building real systems." />
+          </motion.p>
 
-        <h1 className="fluid-h1 mt-4 max-w-5xl font-bold text-[#f8fafc] drop-shadow-[0_4px_24px_rgba(4,7,18,0.85)] sm:mt-5">
-          <MaskedLine delay={0.06}>
-            <WaveText text="Exploring how systems work," />
-          </MaskedLine>
-          <MaskedLine delay={0.14}>
-            <WaveText text="building" />{' '}
-            <span className="inline-block whitespace-nowrap text-[#f4e3a4]">
-              <WaveText text="backends & AI" accentColor="#7eb3f7" />
-            </span>
-          </MaskedLine>
-          <MaskedLine delay={0.22}>
-            <WaveText text="that actually scale." />
-          </MaskedLine>
-        </h1>
+          <h1 className="fluid-h1 mt-4 font-bold text-[#f8fafc] drop-shadow-[0_4px_24px_rgba(4,7,18,0.85)] sm:mt-5">
+            <MaskedLine delay={0.06}>
+              <WaveText text="Exploring how systems work," />
+            </MaskedLine>
+            <MaskedLine delay={0.14}>
+              <WaveText text="building" />{' '}
+              <span className="inline-block whitespace-nowrap text-[#f4e3a4]">
+                <WaveText text="backends & AI" accentColor="#7eb3f7" />
+              </span>
+            </MaskedLine>
+            <MaskedLine delay={0.22}>
+              <WaveText text="that actually scale." />
+            </MaskedLine>
+          </h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.34, ease: ORGANIC_EASE }}
+            className="mt-6 space-y-6 sm:mt-8"
+          >
+            <p className="max-w-xl text-sm leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg">
+              {profile.headlineIntro}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="btn-l2r btn-l2r-gold group inline-flex min-h-11 items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
+              >
+                <span>See what I built</span>
+                <ArrowDownRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub"
+                className="btn-l2r btn-l2r-subtle inline-flex h-11 w-11 items-center justify-center rounded-md"
+              >
+                <GitHubIcon className="h-[18px] w-[18px]" />
+              </a>
+
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn"
+                className="btn-l2r btn-l2r-subtle inline-flex h-11 w-11 items-center justify-center rounded-md"
+              >
+                <LinkedInIcon className="h-[18px] w-[18px]" />
+              </a>
+            </div>
+          </motion.div>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={canHover ? { opacity: 0, y: 18 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.34, ease: ORGANIC_EASE }}
-          className="mt-6 flex flex-col gap-6 sm:mt-8 lg:flex-row lg:items-end lg:justify-between"
+          transition={{ duration: canHover ? 0.7 : 0, delay: canHover ? 0.18 : 0, ease: ORGANIC_EASE }}
+          className="relative mx-auto flex w-48 items-end justify-center sm:w-56 md:mx-0 md:ml-auto md:w-full md:max-w-[290px] lg:max-w-[330px]"
         >
-          <p className="max-w-xl text-sm leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg">
-            {profile.headlineIntro}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#work"
-              className="btn-l2r btn-l2r-gold group inline-flex min-h-11 items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
-            >
-              <span>See what I built</span>
-              <ArrowDownRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub profile"
-              title="GitHub"
-              className="btn-l2r btn-l2r-subtle inline-flex h-11 w-11 items-center justify-center rounded-md"
-            >
-              <GitHubIcon className="h-[18px] w-[18px]" />
-            </a>
-
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn profile"
-              title="LinkedIn"
-              className="btn-l2r btn-l2r-subtle inline-flex h-11 w-11 items-center justify-center rounded-md"
-            >
-              <LinkedInIcon className="h-[18px] w-[18px]" />
-            </a>
-          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-2 bottom-4 top-8 rounded-full bg-[radial-gradient(ellipse_at_50%_45%,rgba(244,227,164,0.22),rgba(126,179,247,0.14)_52%,transparent_76%)] blur-xl"
+          />
+          <img
+            src="/images/alberd-portrait.png"
+            alt={profile.displayName}
+            width={342}
+            height={574}
+            fetchPriority="high"
+            decoding="async"
+            className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_18px_36px_rgba(5,10,24,0.65)] [mask-image:linear-gradient(to_bottom,black_58%,rgba(0,0,0,0.88)_78%,transparent_99%)]"
+          />
         </motion.div>
-
       </motion.div>
 
       <div
         aria-hidden="true"
-        className="marquee-wrap relative mx-auto mt-10 max-w-6xl overflow-hidden py-4 sm:mt-16 sm:py-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+        className="marquee-wrap relative mx-auto mt-6 max-w-6xl overflow-hidden py-4 sm:mt-10 sm:py-6 md:mt-12 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
       >
         <svg
           viewBox="0 0 1200 18"
