@@ -152,7 +152,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
           <img
-            src="/images/alberd-portrait.png"
+            src="/images/alberd-starry-hero.png"
             alt={profile.displayName}
             width={720}
             height={1140}
