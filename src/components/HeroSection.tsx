@@ -3,14 +3,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
 import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
-import {
-  CardStarBurst,
-  MaskedLine,
-  ORGANIC_EASE,
-  SparkStar,
-  TiltFrame,
-  WaveText,
-} from './MotionPrimitives';
+import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
   { label: 'LLMOps', accent: 'cream' },
@@ -70,11 +63,8 @@ export function HeroSection({ profile }: HeroSectionProps) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_62%_at_34%_38%,rgba(5,10,24,0.78),rgba(5,10,24,0.34)_66%,transparent_100%)]"
       />
 
-      <motion.div
-        style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}
-        className="section-container relative my-auto grid items-center gap-8 md:grid-cols-[1.2fr_0.8fr] lg:grid-cols-[1.22fr_0.78fr] xl:gap-14"
-      >
-        <div>
+      <div className="section-container relative my-auto grid items-center gap-8 md:grid-cols-[1.2fr_0.8fr] lg:grid-cols-[1.22fr_0.78fr] xl:gap-14">
+        <motion.div style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -147,7 +137,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
               </a>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={canHover ? { opacity: 0, y: 14 } : false}
@@ -158,7 +148,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
           className="relative mx-auto flex w-64 items-center justify-center sm:w-72 md:mx-0 md:ml-auto md:w-full md:max-w-[330px] lg:max-w-[385px] xl:max-w-[435px] 2xl:max-w-[470px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
-          <TiltFrame maxDeg={6} className="relative z-10 w-full">
+          <div className="relative z-10 w-full bg-[#050a18] shadow-[0_24px_52px_-12px_rgba(2,5,14,0.94)] transition-[transform,box-shadow] duration-300 md:hover:-translate-y-1 md:hover:shadow-[0_30px_64px_-10px_rgba(2,5,14,0.96),0_0_32px_-8px_rgba(244,227,164,0.28)]">
             <img
               src="/images/alberd-framed.webp"
               alt={profile.displayName}
@@ -166,11 +156,11 @@ export function HeroSection({ profile }: HeroSectionProps) {
               height={923}
               fetchPriority="high"
               decoding="async"
-              className="relative z-10 block h-auto w-full select-none opacity-100 drop-shadow-[0_26px_54px_rgba(2,5,14,0.92)]"
+              className="block h-auto w-full select-none opacity-100"
             />
-          </TiltFrame>
+          </div>
         </motion.div>
-      </motion.div>
+      </div>
 
       <div
         aria-hidden="true"
