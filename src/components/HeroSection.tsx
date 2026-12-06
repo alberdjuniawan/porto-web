@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
-import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
+import { handleSpotlightMove, useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
@@ -148,18 +148,27 @@ export function HeroSection({ profile }: HeroSectionProps) {
           transition={{ duration: canHover ? 0.65 : 0, delay: canHover ? 0.16 : 0, ease: ORGANIC_EASE }}
           onMouseEnter={canHover ? () => setPortraitHovered(true) : undefined}
           onMouseLeave={canHover ? () => setPortraitHovered(false) : undefined}
-          className="relative mx-auto flex w-56 items-center justify-center sm:w-64 md:mx-0 md:ml-auto md:w-full md:max-w-[290px] lg:max-w-[335px]"
+          className="relative mx-auto flex w-56 items-center justify-center sm:w-64 md:mx-0 md:ml-auto md:w-full md:max-w-[270px] lg:max-w-[300px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
-          <img
-            src="/images/alberd-starry-hero.png"
-            alt={profile.displayName}
-            width={720}
-            height={1140}
-            fetchPriority="high"
-            decoding="async"
-            className="relative z-10 h-auto w-full select-none object-contain"
-          />
+          <div
+            onPointerMove={canHover ? handleSpotlightMove : undefined}
+            className="celestial-card starlight-surface magical-border-rim relative z-10 w-full rounded-[4px] !border-[#f4e3a4]/45 bg-gradient-to-br from-[#101e42] via-[#08122b] to-[#040917] p-2 shadow-[0_24px_56px_-16px_rgba(3,6,18,0.95),inset_0_0_0_1px_rgba(244,227,164,0.14)] transition-colors duration-300 hover:!border-[#f4e3a4]/65 sm:p-2.5"
+          >
+            <div className="relative z-10 border border-[#f4e3a4]/22 bg-[#040814] p-1.5 sm:p-2">
+              <div className="overflow-hidden rounded-[2px] border border-[#f4e3a4]/35 bg-[#040814]">
+                <img
+                  src="/images/alberd-frame.jpg"
+                  alt={profile.displayName}
+                  width={671}
+                  height={1040}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block h-auto w-full select-none brightness-[0.97] contrast-[1.03]"
+                />
+              </div>
+            </div>
+          </div>
         </motion.div>
       </motion.div>
 
