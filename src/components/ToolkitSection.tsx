@@ -75,7 +75,7 @@ export function ToolkitSection({ profile, toolkit, certifications }: ToolkitSect
                             key={item}
                             onMouseEnter={canHover ? () => setHoveredItem(item) : undefined}
                             style={{ opacity: isDimmed ? 0.35 : 1 }}
-                            className="text-sm font-medium text-[#e2e8f0] transition-[opacity,transform,color] duration-250 md:hover:translate-x-1.5 md:hover:text-[#f4e3a4] sm:text-base"
+                            className="text-sm font-medium text-[#cbd5e1] transition-[opacity,color] duration-250 md:hover:text-white sm:text-base"
                           >
                             {item}
                           </li>
