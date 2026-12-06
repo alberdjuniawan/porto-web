@@ -9,8 +9,6 @@ interface ContactFooterProps {
   profile: ProfileData;
 }
 
-type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
-
 export function ContactFooter({ profile }: ContactFooterProps) {
   const [copied, setCopied] = useState(false);
   const [formHovered, setFormHovered] = useState(false);
@@ -18,12 +16,10 @@ export function ContactFooter({ profile }: ContactFooterProps) {
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [website, setWebsite] = useState('');
-  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
-  const [feedback, setFeedback] = useState('');
+  const [dispatched, setDispatched] = useState(false);
   const canHover = useCanHover();
 
-  function buildMailtoFallback(): string {
+  function buildComposeLinks() {
     const finalSubject =
       subject.trim() || `Hello Alberd, from ${senderName.trim() || 'your portfolio'}`;
     const bodyLines = [
@@ -33,10 +29,16 @@ export function ContactFooter({ profile }: ContactFooterProps) {
       senderName.trim() ? `From: ${senderName.trim()}` : '',
       senderEmail.trim() ? `Reply-to: ${senderEmail.trim()}` : '',
     ]
-      .filter((line) => line !== undefined)
+      .filter(Boolean)
       .join('\n');
 
-    return `mailto:${profile.email}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(bodyLines)}`;
+    const encodedSubject = encodeURIComponent(finalSubject);
+    const encodedBody = encodeURIComponent(bodyLines);
+
+    return {
+      mailtoHref: `mailto:${profile.email}?subject=${encodedSubject}&body=${encodedBody}`,
+      gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodedSubject}&body=${encodedBody}`,
+    };
   }
 
   async function handleCopyEmail() {
@@ -49,47 +51,11 @@ export function ContactFooter({ profile }: ContactFooterProps) {
     }
   }
 
-  async function handleFormSubmit(e: FormEvent) {
+  function handleFormSubmit(e: FormEvent) {
     e.preventDefault();
-    if (submitStatus === 'sending') return;
-
-    setSubmitStatus('sending');
-    setFeedback('');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: senderName.trim(),
-          email: senderEmail.trim(),
-          subject: subject.trim(),
-          message: message.trim(),
-          website,
-        }),
-      });
-
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        message?: string;
-      };
-
-      if (!response.ok || !data.ok) {
-        setSubmitStatus('error');
-        setFeedback(data.message || 'Unable to deliver message right now.');
-        return;
-      }
-
-      setSubmitStatus('sent');
-      setFeedback(data.message || "Message delivered cleanly to Alberd's inbox.");
-      setSenderName('');
-      setSenderEmail('');
-      setSubject('');
-      setMessage('');
-    } catch {
-      setSubmitStatus('error');
-      setFeedback('Network error while sending message. Please try again or email directly.');
-    }
+    const { mailtoHref } = buildComposeLinks();
+    window.location.href = mailtoHref;
+    setDispatched(true);
   }
 
   return (
@@ -195,16 +161,6 @@ export function ContactFooter({ profile }: ContactFooterProps) {
               className="celestial-card starlight-surface magical-border-rim relative z-10 p-5 sm:p-8"
             >
                 <div className="relative z-10 space-y-4">
-                  <input
-                    type="text"
-                    name="website"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    className="hidden"
-                    aria-hidden="true"
-                  />
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs font-medium text-[#cbd5e1]">
@@ -269,29 +225,24 @@ export function ContactFooter({ profile }: ContactFooterProps) {
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
                     <button
                       type="submit"
-                      disabled={submitStatus === 'sending'}
-                      className="btn-l2r btn-l2r-gold inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold disabled:opacity-65 sm:w-auto"
+                      className="btn-l2r btn-l2r-gold inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold sm:w-auto"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>{submitStatus === 'sending' ? 'Sending...' : 'Send email'}</span>
+                      <span>Send email</span>
                     </button>
 
-                    {submitStatus === 'sent' && (
-                      <p role="status" className="text-xs text-emerald-300">
-                        {feedback}
-                      </p>
-                    )}
-
-                    {submitStatus === 'error' && (
-                      <div role="alert" className="flex flex-wrap items-center gap-2 text-xs text-rose-300">
-                        <span>{feedback}</span>
+                    {dispatched && (
+                      <p role="status" className="text-xs text-[#cbd5e1]">
+                        Opening your email app. Not set up?{' '}
                         <a
-                          href={buildMailtoFallback()}
-                          className="underline decoration-rose-300/60 underline-offset-2 hover:text-[#f4e3a4]"
+                          href={buildComposeLinks().gmailHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-medium text-[#f4e3a4] underline decoration-[#f4e3a4]/50 underline-offset-2 hover:text-white"
                         >
-                          Open email app
+                          Compose in Gmail web
                         </a>
-                      </div>
+                      </p>
                     )}
                   </div>
                 </div>
