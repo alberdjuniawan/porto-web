@@ -20,9 +20,9 @@ export function AboutSection({ profile }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="relative scroll-mt-20 border-t border-[var(--border-celestial)] bg-[#050a18]/64 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24"
+      className="relative scroll-mt-20 border-t border-[var(--border-celestial)] bg-[#050a18]/64 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24 lg:px-10"
     >
-      <div className="relative mx-auto max-w-6xl">
+      <div className="section-container relative">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start lg:gap-10">
           <EditorialReveal>
             <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_16px_rgba(4,7,18,0.85)]">

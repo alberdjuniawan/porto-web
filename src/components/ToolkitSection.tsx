@@ -27,9 +27,9 @@ export function ToolkitSection({ profile, toolkit, certifications }: ToolkitSect
   return (
     <section
       id="toolkit"
-      className="relative scroll-mt-20 border-t border-[var(--border-celestial)] bg-gradient-to-b from-[#050a18]/48 via-[#050a18]/32 to-[#050a18]/18 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24"
+      className="relative scroll-mt-20 border-t border-[var(--border-celestial)] bg-gradient-to-b from-[#050a18]/48 via-[#050a18]/32 to-[#050a18]/18 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24 lg:px-10"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="section-container">
         <EditorialReveal className="pb-4">
           <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_16px_rgba(4,7,18,0.85)]">
             <WaveText text="What I explore & build with" />

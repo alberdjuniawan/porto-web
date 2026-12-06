@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
-import { handleSpotlightMove, useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
+import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, WaveText } from './MotionPrimitives';
 
 const MARQUEE_TOPICS = [
@@ -56,7 +56,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
     <section
       ref={heroRef}
       id="top"
-      className="relative overflow-hidden px-4 pb-8 pt-24 sm:px-6 sm:pb-14 sm:pt-28 lg:pt-30"
+      className="relative flex flex-col justify-between overflow-hidden px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-28 md:min-h-[100svh] lg:px-10 lg:pb-8 lg:pt-28 xl:pt-32"
     >
       <div
         aria-hidden="true"
@@ -65,7 +65,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
       <motion.div
         style={enableParallax ? { y: textParallaxY, opacity: textFade } : undefined}
-        className="relative mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.35fr_0.65fr] lg:gap-10"
+        className="section-container relative my-auto grid items-center gap-8 md:grid-cols-[1.2fr_0.8fr] lg:grid-cols-[1.22fr_0.78fr] xl:gap-14"
       >
         <div>
           <motion.p
@@ -101,7 +101,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
             transition={{ duration: 0.6, delay: 0.34, ease: ORGANIC_EASE }}
             className="mt-6 space-y-6 sm:mt-8"
           >
-            <p className="max-w-xl text-sm leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#e2e8f0] drop-shadow-[0_2px_12px_rgba(4,7,18,0.9)] sm:text-lg xl:text-xl">
               {profile.headlineIntro}
             </p>
 
@@ -148,33 +148,24 @@ export function HeroSection({ profile }: HeroSectionProps) {
           transition={{ duration: canHover ? 0.65 : 0, delay: canHover ? 0.16 : 0, ease: ORGANIC_EASE }}
           onMouseEnter={canHover ? () => setPortraitHovered(true) : undefined}
           onMouseLeave={canHover ? () => setPortraitHovered(false) : undefined}
-          className="relative mx-auto flex w-56 items-center justify-center sm:w-64 md:mx-0 md:ml-auto md:w-full md:max-w-[270px] lg:max-w-[300px]"
+          className="relative mx-auto flex w-64 items-center justify-center sm:w-72 md:mx-0 md:ml-auto md:w-full md:max-w-[330px] lg:max-w-[385px] xl:max-w-[435px] 2xl:max-w-[470px]"
         >
           {canHover && <CardStarBurst active={portraitHovered} variant={0} />}
-          <div
-            onPointerMove={canHover ? handleSpotlightMove : undefined}
-            className="celestial-card starlight-surface magical-border-rim relative z-10 w-full rounded-[4px] !border-[#f4e3a4]/45 bg-gradient-to-br from-[#101e42] via-[#08122b] to-[#040917] p-2 shadow-[0_24px_56px_-16px_rgba(3,6,18,0.95),inset_0_0_0_1px_rgba(244,227,164,0.14)] transition-colors duration-300 hover:!border-[#f4e3a4]/65 sm:p-2.5"
-          >
-            <div className="relative z-10 border border-[#f4e3a4]/22 bg-[#040814] p-1.5 sm:p-2">
-              <div className="overflow-hidden rounded-[2px] border border-[#f4e3a4]/35 bg-[#040814]">
-                <img
-                  src="/images/alberd-frame.jpg"
-                  alt={profile.displayName}
-                  width={671}
-                  height={1040}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block h-auto w-full select-none brightness-[0.97] contrast-[1.03]"
-                />
-              </div>
-            </div>
-          </div>
+          <img
+            src="/images/alberd-framed.webp"
+            alt={profile.displayName}
+            width={947}
+            height={923}
+            fetchPriority="high"
+            decoding="async"
+            className="relative z-10 block h-auto w-full select-none drop-shadow-[0_26px_54px_rgba(2,5,14,0.92)] transition-[filter] duration-300 hover:drop-shadow-[0_26px_58px_rgba(244,227,164,0.22)]"
+          />
         </motion.div>
       </motion.div>
 
       <div
         aria-hidden="true"
-        className="marquee-wrap relative mx-auto mt-6 max-w-6xl overflow-hidden py-4 sm:mt-10 sm:py-6 md:mt-12 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+        className="marquee-wrap section-container relative mt-6 overflow-hidden py-4 sm:mt-8 sm:py-5 lg:mt-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
       >
         <svg
           viewBox="0 0 1200 18"

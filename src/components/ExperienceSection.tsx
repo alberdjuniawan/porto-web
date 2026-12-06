@@ -14,9 +14,9 @@ export function ExperienceSection({ experiences, profile }: ExperienceSectionPro
   return (
     <section
       id="experience"
-      className="relative scroll-mt-20 border-t border-[var(--border-celestial)] bg-gradient-to-b from-[#050a18]/64 via-[#050a18]/58 to-[#050a18]/48 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24"
+      className="relative scroll-mt-20 border-t border-[var(--border-celestial)] bg-gradient-to-b from-[#050a18]/64 via-[#050a18]/58 to-[#050a18]/48 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24 lg:px-10"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="section-container">
         <EditorialReveal className="flex flex-col gap-4 pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_16px_rgba(4,7,18,0.85)]">
@@ -90,9 +90,9 @@ export function ExperienceSection({ experiences, profile }: ExperienceSectionPro
                 {isOpen && (
                   <div className="accordion-reveal border-t border-[var(--border-celestial)] px-4 pb-5 pt-3.5 sm:px-6 sm:pb-6 sm:pl-11 sm:pt-4">
                     {item.summary ? (
-                      <p className="mb-3 max-w-2xl text-xs text-[#e2e8f0] sm:text-sm">{item.summary}</p>
+                      <p className="mb-3 max-w-4xl text-xs text-[#e2e8f0] sm:text-sm">{item.summary}</p>
                     ) : null}
-                    <ul className="max-w-3xl space-y-2 text-xs leading-relaxed text-[#cbd5e1] sm:text-sm">
+                    <ul className="max-w-4xl space-y-2 text-xs leading-relaxed text-[#cbd5e1] sm:text-sm">
                       {item.highlights.map((line) => (
                         <li key={line} className="flex items-start gap-2.5">
                           <span

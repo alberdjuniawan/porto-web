@@ -35,7 +35,7 @@ export function Navbar({ profile }: NavbarProps) {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      className="fixed left-1/2 top-3 z-40 w-[min(54rem,calc(100%-1rem))] -translate-x-1/2 sm:top-4 sm:w-[min(54rem,calc(100%-1.5rem))]"
+      className="fixed left-1/2 top-3 z-40 w-[min(90vw,1560px,calc(100%-1rem))] -translate-x-1/2 sm:top-4 sm:w-[min(90vw,1560px,calc(100%-3rem))] lg:w-[min(90vw,1560px,calc(100%-5rem))]"
     >
       <a
         href="#main-content"

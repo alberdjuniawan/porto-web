@@ -65,9 +65,9 @@ export function ProjectsSection({ projects, onInspectProject }: ProjectsSectionP
   return (
     <section
       id="work"
-      className="relative scroll-mt-20 bg-gradient-to-b from-transparent via-[#050a18]/44 to-[#050a18]/64 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24"
+      className="relative scroll-mt-20 bg-gradient-to-b from-transparent via-[#050a18]/44 to-[#050a18]/64 px-4 py-14 sm:scroll-mt-24 sm:px-6 sm:py-24 lg:px-10"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="section-container">
         <EditorialReveal className="flex flex-col gap-5 pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="fluid-h2 font-bold text-[#f8fafc] drop-shadow-[0_3px_16px_rgba(4,7,18,0.85)]">

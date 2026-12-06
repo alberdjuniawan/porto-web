@@ -64,15 +64,21 @@
 }
 
 .fluid-h1 {
-  font-size: clamp(1.92rem, 1.15rem + 2.95vw, 4rem);
+  font-size: clamp(2rem, 1.05rem + 3.2vw, 4.45rem);
   line-height: 1.07;
   letter-spacing: -0.025em;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.55rem, 1.15rem + 1.85vw, 2.85rem);
+  font-size: clamp(1.6rem, 1.05rem + 2vw, 3.15rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
+}
+
+.section-container {
+  width: 100%;
+  max-width: clamp(1152px, 90vw, 1560px);
+  margin-inline: auto;
 }
 
 /* Stationary smooth left-to-right curtain fill (zero bulging/jumping) */
