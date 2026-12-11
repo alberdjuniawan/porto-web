@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { ExperienceRole, ProfileData } from '../data/projects';
 import { handleSpotlightMove, useCanHover } from '../hooks/useMotion';
@@ -14,9 +14,27 @@ interface ExperienceSectionProps {
   profile: ProfileData;
 }
 
+function getDefaultOpenExperienceId(experiences: ExperienceRole[]): string | null {
+  const cnTa = experiences.find(
+    (item) =>
+      item.id === 'filkom-cn-ta' ||
+      item.role.toLowerCase().includes('computer networks teaching assistant'),
+  );
+  return cnTa?.id ?? experiences[0]?.id ?? null;
+}
+
 export function ExperienceSection({ experiences, profile }: ExperienceSectionProps) {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(() => getDefaultOpenExperienceId(experiences));
   const canHover = useCanHover();
+
+  useEffect(() => {
+    setOpenId((prev) => {
+      if (prev && experiences.some((item) => item.id === prev)) {
+        return prev;
+      }
+      return getDefaultOpenExperienceId(experiences);
+    });
+  }, [experiences]);
 
   return (
     <section
