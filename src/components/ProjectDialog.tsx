@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import type { ProjectItem } from '../data/projects';
 import { ORGANIC_EASE, WaveText } from './MotionPrimitives';
+import { TechBadge } from './TechIcons';
 
 interface ProjectDialogProps {
   project: ProjectItem | null;
@@ -139,7 +140,11 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
                 <h3 className="text-xs font-medium uppercase tracking-wider text-[#94a3b8]">
                   Built with
                 </h3>
-                <p className="mt-2 text-sm text-[#e2e8f0]">{project.stack.join(' · ')}</p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <TechBadge key={tech} name={tech} variant="pill" />
+                  ))}
+                </div>
               </div>
             </div>
 

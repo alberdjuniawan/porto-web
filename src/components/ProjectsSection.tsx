@@ -11,6 +11,7 @@ import {
   VIEWPORT_CONFIG,
   WaveText,
 } from './MotionPrimitives';
+import { TechBadge } from './TechIcons';
 
 type FilterValue = 'all' | ProjectCategory;
 type ViewMode = 'grid' | 'index';
@@ -313,7 +314,17 @@ function ProjectCard({
         style={{ opacity: isDimmed ? 0.72 : 1 }}
         className="celestial-card starlight-surface magical-border-rim group relative z-10 flex h-full flex-col justify-between p-3.5 transition-opacity duration-300 sm:p-5 md:hover:-translate-y-1 md:hover:shadow-[0_26px_65px_-20px_rgba(8,16,39,0.95)]"
       >
-          <div className="relative z-10">
+          {/* Subtle architectural corner markers */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t border-[#f4e3a4]/35 transition-colors duration-300 group-hover:border-[#f4e3a4]/85"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-[#7eb3f7]/35 transition-colors duration-300 group-hover:border-[#7eb3f7]/85"
+          />
+
+          <div className="relative z-10 flex flex-1 flex-col">
             {/* Simple clickable image showcase */}
             <div
               onClick={() => onInspect(project)}
@@ -328,6 +339,12 @@ function ProjectCard({
               aria-label={`Open ${project.name} details`}
               className="brush-sheen relative aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md border border-white/10 bg-[#050a18] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4e3a4]"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded border border-white/15 bg-[#050a18]/80 px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-[#f4e3a4] backdrop-blur-sm"
+              >
+                {project.index}
+              </span>
               <img
                 src={project.image}
                 alt={project.imageAlt}
@@ -354,6 +371,18 @@ function ProjectCard({
             <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#cbd5e1] sm:text-sm">
               {project.summary}
             </p>
+
+            {/* Tech stack logo strip docked cleanly at bottom of card body */}
+            {project.stack.length > 0 && (
+              <div
+                aria-label={`${project.name} tech stack`}
+                className="mt-auto flex flex-wrap items-center gap-1.5 pt-3.5"
+              >
+                {project.stack.map((tech) => (
+                  <TechBadge key={tech} name={tech} variant="compact" />
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-celestial)] pt-3 text-xs sm:mt-4 sm:pt-3.5">
