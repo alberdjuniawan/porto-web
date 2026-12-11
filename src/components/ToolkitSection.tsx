@@ -12,6 +12,7 @@ import {
   VIEWPORT_CONFIG,
   WaveText,
 } from './MotionPrimitives';
+import { resolveTechMeta, splitToolkitTokens, TechBadge } from './TechIcons';
 
 interface ToolkitSectionProps {
   profile: ProfileData;
@@ -20,7 +21,6 @@ interface ToolkitSectionProps {
 }
 
 export function ToolkitSection({ profile, toolkit, certifications }: ToolkitSectionProps) {
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const canHover = useCanHover();
 
@@ -41,12 +41,13 @@ export function ToolkitSection({ profile, toolkit, certifications }: ToolkitSect
 
         <ConstellationDivider />
 
-        <div
-          onMouseLeave={canHover ? () => setHoveredItem(null) : undefined}
-          className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-3"
-        >
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-3">
           {toolkit.map((col, colIdx) => {
             const active = canHover && hoveredCard === col.id;
+            const tokens = splitToolkitTokens(col.items);
+            const logoTokens = tokens.filter((t) => resolveTechMeta(t) !== null);
+            const domainTokens = tokens.filter((t) => resolveTechMeta(t) === null);
+
             return (
               <motion.div
                 key={col.id}
@@ -62,26 +63,33 @@ export function ToolkitSection({ profile, toolkit, certifications }: ToolkitSect
                     onPointerMove={canHover ? handleSpotlightMove : undefined}
                     onMouseEnter={canHover ? () => setHoveredCard(col.id) : undefined}
                     onMouseLeave={canHover ? () => setHoveredCard(null) : undefined}
-                    className="celestial-card starlight-surface magical-border-rim h-full p-5 sm:p-6"
+                    className="celestial-card starlight-surface magical-border-rim relative flex h-full flex-col justify-between p-5 sm:p-6"
                   >
-                    <h3 className="relative z-10 text-sm font-semibold text-[#f4e3a4]">
-                      {col.heading}
-                    </h3>
-                    <ul className="relative z-10 mt-3.5 space-y-2 sm:mt-4 sm:space-y-2.5">
-                      {col.items.map((item) => {
-                        const isDimmed = canHover && hoveredItem !== null && hoveredItem !== item;
-                        return (
-                          <li
-                            key={item}
-                            onMouseEnter={canHover ? () => setHoveredItem(item) : undefined}
-                            style={{ opacity: isDimmed ? 0.35 : 1 }}
-                            className="text-sm font-medium text-[#cbd5e1] transition-[opacity,color] duration-250 md:hover:text-white sm:text-base"
-                          >
-                            {item}
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-[#f4e3a4]/35"
+                    />
+                    <div className="relative z-10">
+                      <h3 className="text-sm font-semibold text-[#f4e3a4]">
+                        {col.heading}
+                      </h3>
+
+                      {domainTokens.length > 0 && (
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
+                          {domainTokens.map((token) => (
+                            <TechBadge key={token} name={token} variant="compact" />
+                          ))}
+                        </div>
+                      )}
+
+                      {logoTokens.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {logoTokens.map((token) => (
+                            <TechBadge key={token} name={token} variant="tile" />
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </TiltFrame>
               </motion.div>

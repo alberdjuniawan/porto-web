@@ -4,18 +4,19 @@ import { ArrowDownRight } from 'lucide-react';
 import type { ProfileData } from '../data/projects';
 import { useCanHover, usePrefersReducedMotion } from '../hooks/useMotion';
 import { CardStarBurst, MaskedLine, ORGANIC_EASE, SparkStar, TiltFrame, WaveText } from './MotionPrimitives';
+import { TechIconSvg } from './TechIcons';
 
-const MARQUEE_TOPICS = [
+const MARQUEE_TOPICS: { label: string; accent: 'cream' | 'sky'; icons?: string[] }[] = [
   { label: 'LLMOps', accent: 'cream' },
-  { label: 'MLOps', accent: 'sky' },
-  { label: 'AI Observability', accent: 'cream' },
+  { label: 'MLOps', accent: 'sky', icons: ['mlflow', 'dvc'] },
+  { label: 'AI Observability', accent: 'cream', icons: ['opentelemetry'] },
   { label: 'Backend Development', accent: 'sky' },
   { label: 'Cloud Infrastructure', accent: 'cream' },
-  { label: 'Go · Fiber · Gin', accent: 'sky' },
-  { label: 'Python · FastAPI · RAG', accent: 'cream' },
-  { label: 'Laravel · PostgreSQL · pgvector', accent: 'sky' },
-  { label: 'Docker · OpenTelemetry · Grafana', accent: 'cream' },
-] as const;
+  { label: 'Go · Fiber · Gin', accent: 'sky', icons: ['go', 'gin'] },
+  { label: 'Python · FastAPI · Qdrant', accent: 'cream', icons: ['python', 'fastapi', 'qdrant'] },
+  { label: 'Laravel · PostgreSQL · Redis', accent: 'sky', icons: ['laravel', 'postgresql', 'redis'] },
+  { label: 'Docker · Prometheus · Grafana', accent: 'cream', icons: ['docker', 'prometheus', 'grafana'] },
+];
 
 function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -205,13 +206,16 @@ export function HeroSection({ profile }: HeroSectionProps) {
               className="inline-flex items-center gap-6 whitespace-nowrap sm:gap-10"
             >
               <span
-                className={`text-sm font-medium tracking-tight transition-colors duration-300 sm:text-lg ${
+                className={`inline-flex items-center gap-2 text-sm font-medium tracking-tight transition-colors duration-300 sm:text-lg ${
                   topic.accent === 'cream'
                     ? 'text-[#f8fafc] hover:text-[#f4e3a4]'
                     : 'italic text-[#93c5fd] hover:text-[#f4e3a4]'
                 }`}
               >
-                {topic.label}
+                {topic.icons?.map((iconKey) => (
+                  <TechIconSvg key={iconKey} name={iconKey} sizeClass="h-4 w-4" />
+                ))}
+                <span>{topic.label}</span>
               </span>
               <span className="text-[#f4e3a4]/75 drop-shadow-[0_0_8px_rgba(244,227,164,0.65)]">
                 <SparkStar className="h-3.5 w-3.5" />
